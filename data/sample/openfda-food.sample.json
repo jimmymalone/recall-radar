@@ -1,0 +1,48 @@
+{
+  "_notice": "SAMPLE DATA. Fictional firms and recalls, hand-made for demos and tests. Shaped like openFDA /food/enforcement.json results. None of these recalls are real.",
+  "meta": { "disclaimer": "Sample data, not from openFDA." },
+  "results": [
+    {
+      "status": "Ongoing", "city": "Sampletown", "state": "GA", "country": "United States",
+      "classification": "Class I", "openfda": {}, "product_type": "Food",
+      "event_id": "SAMPLE-90101", "recalling_firm": "Sunny Acres Foods, Inc. (SAMPLE)",
+      "voluntary_mandated": "Voluntary: Firm initiated", "initial_firm_notification": "Press Release",
+      "distribution_pattern": "Nationwide (sample)",
+      "recall_number": "F-SAMPLE-0101-2027",
+      "product_description": "Sunny Acres Creamy Peanut Butter, 16 oz (454 g) plastic jar, UPC 9 99990 00101 2",
+      "product_quantity": "52,000 jars (sample)",
+      "reason_for_recall": "Product may be contaminated with Salmonella.",
+      "recall_initiation_date": "20261104", "center_classification_date": "20261120", "report_date": "20261126",
+      "code_info": "Lot codes SA2611A, SA2611B; Best by 11/2027",
+      "termination_date": "", "more_code_info": ""
+    },
+    {
+      "status": "Ongoing", "city": "Sampleville", "state": "CA", "country": "United States",
+      "classification": "Class I", "openfda": {}, "product_type": "Food",
+      "event_id": "SAMPLE-90102", "recalling_firm": "GreenLeaf Farms LLC (SAMPLE)",
+      "voluntary_mandated": "Voluntary: Firm initiated", "initial_firm_notification": "Press Release",
+      "distribution_pattern": "CA, NV, OR, WA (sample)",
+      "recall_number": "F-SAMPLE-0102-2027",
+      "product_description": "GreenLeaf Organic Baby Spinach, 5 oz clamshell, UPC 999990001029",
+      "product_quantity": "8,000 cases (sample)",
+      "reason_for_recall": "Potential contamination with Listeria monocytogenes.",
+      "recall_initiation_date": "20261201", "center_classification_date": "20261210", "report_date": "20261216",
+      "code_info": "Lot GL4471, GL4472; Use by 12/20/2026",
+      "termination_date": "", "more_code_info": ""
+    },
+    {
+      "status": "Ongoing", "city": "Sampleton", "state": "OH", "country": "United States",
+      "classification": "Class I", "openfda": {}, "product_type": "Food",
+      "event_id": "SAMPLE-90103", "recalling_firm": "Little Sprout Nutrition Co. (SAMPLE)",
+      "voluntary_mandated": "Voluntary: Firm initiated", "initial_firm_notification": "Letter",
+      "distribution_pattern": "Nationwide (sample)",
+      "recall_number": "F-SAMPLE-0103-2027",
+      "product_description": "Little Sprout Infant Formula Powder with Iron, 12.4 oz can",
+      "product_quantity": "21,000 cans (sample)",
+      "reason_for_recall": "Possible contamination with Cronobacter sakazakii.",
+      "recall_initiation_date": "20261015", "center_classification_date": "20261022", "report_date": "20261029",
+      "code_info": "Lot LS24C07, LS24C08; Exp 03/2028",
+      "termination_date": "", "more_code_info": ""
+    }
+  ]
+}

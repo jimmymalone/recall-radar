@@ -1,0 +1,9 @@
+Your order confirmation (SAMPLE TEXT)
+Order #SAMPLE-000-1234
+
+Brightnest CloudRest Inclined Sleeper, Model BN-IS210 — $89.99
+Kettlewise ProBoil Electric Kettle 1.7 L — $34.99
+Sunny Acres Creamy Peanut Butter 16 oz, Lot SA2611B — $4.29
+Lumora Moonbeam Bedside Lamp — $19.99
+
+Order total: $149.26

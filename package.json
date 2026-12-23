@@ -1,0 +1,16 @@
+{
+  "name": "recall-radar",
+  "version": "0.1.0",
+  "description": "Check the things you own against official product-safety recalls, powered by Nebius Token Factory.",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "smoke": "node scripts/smoke.mjs",
+    "models": "node scripts/check-models.mjs",
+    "fetch:live": "node scripts/fetch-live.mjs"
+  }
+}

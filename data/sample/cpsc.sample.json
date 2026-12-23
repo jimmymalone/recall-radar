@@ -1,0 +1,133 @@
+{
+  "_notice": "SAMPLE DATA. Fictional brands and recalls, hand-made for demos and tests. Shaped like the US CPSC Recall API (saferproducts.gov/RestWebServices/Recall). None of these recalls are real.",
+  "results": [
+    {
+      "RecallID": 900001,
+      "RecallNumber": "SAMPLE-27-001",
+      "RecallDate": "2026-10-08T00:00:00",
+      "Title": "Brightnest Recalls CloudRest Inclined Infant Sleepers Due to Suffocation Hazard (SAMPLE)",
+      "Description": "SAMPLE RECORD. The sleeper's incline can let an infant roll into a position where breathing is blocked.",
+      "URL": "https://www.cpsc.gov/Recalls",
+      "ConsumerContact": "Brightnest (sample) toll-free, Mon-Fri.",
+      "LastPublishDate": "2026-10-08T00:00:00",
+      "Products": [
+        { "Name": "CloudRest Inclined Infant Sleeper", "Description": "Fabric-covered inclined sleeper, 30 degree incline.", "Model": "BN-IS200, BN-IS210", "Type": "Infant Sleepers", "CategoryID": "", "NumberOfUnits": "About 41,000 (sample)" }
+      ],
+      "Injuries": [{ "Name": "No injuries reported (sample)." }],
+      "Manufacturers": [{ "Name": "Brightnest Baby Co. (SAMPLE)", "CompanyID": "" }],
+      "Retailers": [{ "Name": "Online and department stores (sample)" }],
+      "Importers": [], "Distributors": [],
+      "ManufacturerCountries": [{ "Country": "China" }],
+      "ProductUPCs": [{ "UPC": "999990000017" }, { "UPC": "999990000024" }],
+      "Hazards": [{ "Name": "Infants can roll over in the inclined sleeper and suffocate.", "HazardType": "Suffocation", "HazardTypeID": "" }],
+      "Remedies": [{ "Name": "Stop using the sleeper immediately and contact Brightnest for a full refund." }],
+      "RemedyOptions": [{ "Option": "Refund" }]
+    },
+    {
+      "RecallID": 900002,
+      "RecallNumber": "SAMPLE-27-002",
+      "RecallDate": "2026-11-12T00:00:00",
+      "Title": "Kettlewise Recalls ProBoil Electric Kettles Due to Fire and Burn Hazards (SAMPLE)",
+      "Description": "SAMPLE RECORD. The kettle base can overheat and melt.",
+      "URL": "https://www.cpsc.gov/Recalls",
+      "ConsumerContact": "Kettlewise (sample) online.",
+      "LastPublishDate": "2026-11-12T00:00:00",
+      "Products": [
+        { "Name": "ProBoil 1.7 L Electric Kettle", "Description": "Stainless steel cordless kettle, 1.7 L. Model number on the bottom of the base.", "Model": "KW-1700, KW-1700B", "Type": "Kettles", "CategoryID": "", "NumberOfUnits": "About 120,000 (sample)" }
+      ],
+      "Injuries": [{ "Name": "12 reports of overheating, 2 minor burns (sample)." }],
+      "Manufacturers": [{ "Name": "Kettlewise Home LLC (SAMPLE)", "CompanyID": "" }],
+      "Retailers": [{ "Name": "Major online retailers (sample)" }],
+      "Importers": [], "Distributors": [],
+      "ManufacturerCountries": [{ "Country": "China" }],
+      "ProductUPCs": [{ "UPC": "999990000109" }],
+      "Hazards": [{ "Name": "The kettle base can overheat, posing fire and burn hazards.", "HazardType": "Fire", "HazardTypeID": "" }],
+      "Remedies": [{ "Name": "Stop using the kettle and contact Kettlewise for a free replacement base." }],
+      "RemedyOptions": [{ "Option": "Replace" }]
+    },
+    {
+      "RecallID": 900003,
+      "RecallNumber": "SAMPLE-27-003",
+      "RecallDate": "2026-07-21T00:00:00",
+      "Title": "TinyTrek Recalls Fold&Go Strollers Due to Fall and Fingertip Amputation Hazards (SAMPLE)",
+      "Description": "SAMPLE RECORD. The folding hinge can unlock during use.",
+      "URL": "https://www.cpsc.gov/Recalls",
+      "ConsumerContact": "TinyTrek (sample).",
+      "LastPublishDate": "2026-07-21T00:00:00",
+      "Products": [
+        { "Name": "Fold&Go Compact Stroller", "Description": "Lightweight umbrella stroller.", "Model": "TT-FG3", "Type": "Strollers", "CategoryID": "", "NumberOfUnits": "About 9,500 (sample)" }
+      ],
+      "Injuries": [],
+      "Manufacturers": [{ "Name": "TinyTrek Inc. (SAMPLE)", "CompanyID": "" }],
+      "Retailers": [], "Importers": [], "Distributors": [],
+      "ManufacturerCountries": [],
+      "ProductUPCs": [],
+      "Hazards": [{ "Name": "The hinge can pinch a child's finger and the stroller can collapse.", "HazardType": "Laceration", "HazardTypeID": "" }],
+      "Remedies": [{ "Name": "Stop using the stroller and contact TinyTrek for a free repair kit." }],
+      "RemedyOptions": [{ "Option": "Repair" }]
+    },
+    {
+      "RecallID": 900004,
+      "RecallNumber": "SAMPLE-27-004",
+      "RecallDate": "2026-12-02T00:00:00",
+      "Title": "Lumora Recalls Glow Buddy Night Lights Due to Ingestion Hazard (SAMPLE)",
+      "Description": "SAMPLE RECORD. The battery cover can come off, exposing a coin-cell battery.",
+      "URL": "https://www.cpsc.gov/Recalls",
+      "ConsumerContact": "Lumora (sample).",
+      "LastPublishDate": "2026-12-02T00:00:00",
+      "Products": [
+        { "Name": "Glow Buddy Night Light", "Description": "Animal-shaped battery night light.", "Model": "LM-GB01", "Type": "Night Lights", "CategoryID": "", "NumberOfUnits": "About 60,000 (sample)" }
+      ],
+      "Injuries": [],
+      "Manufacturers": [{ "Name": "Lumora Lighting (SAMPLE)", "CompanyID": "" }],
+      "Retailers": [], "Importers": [], "Distributors": [],
+      "ManufacturerCountries": [],
+      "ProductUPCs": [{ "UPC": "999990000208" }],
+      "Hazards": [{ "Name": "Children can swallow the coin-cell battery, which can cause serious internal burns.", "HazardType": "Ingestion", "HazardTypeID": "" }],
+      "Remedies": [{ "Name": "Take the night light away from children and contact Lumora for a refund." }],
+      "RemedyOptions": [{ "Option": "Refund" }]
+    },
+    {
+      "RecallID": 900005,
+      "RecallNumber": "SAMPLE-27-005",
+      "RecallDate": "2026-02-14T00:00:00",
+      "Title": "HearthCo Recalls Ceramic Space Heaters Due to Fire Hazard (SAMPLE)",
+      "Description": "SAMPLE RECORD. Power cord can overheat at the base.",
+      "URL": "https://www.cpsc.gov/Recalls",
+      "ConsumerContact": "HearthCo (sample).",
+      "LastPublishDate": "2026-02-14T00:00:00",
+      "Products": [
+        { "Name": "Ceramic Tower Space Heater 1500W", "Description": "Oscillating tower heater.", "Model": "HC-1500X", "Type": "Heaters", "CategoryID": "", "NumberOfUnits": "About 30,000 (sample)" }
+      ],
+      "Injuries": [],
+      "Manufacturers": [{ "Name": "HearthCo Appliances (SAMPLE)", "CompanyID": "" }],
+      "Retailers": [], "Importers": [], "Distributors": [],
+      "ManufacturerCountries": [],
+      "ProductUPCs": [],
+      "Hazards": [{ "Name": "The power cord can overheat, posing a fire hazard.", "HazardType": "Fire", "HazardTypeID": "" }],
+      "Remedies": [{ "Name": "Unplug the heater and contact HearthCo for a refund." }],
+      "RemedyOptions": [{ "Option": "Refund" }]
+    },
+    {
+      "RecallID": 900006,
+      "RecallNumber": "SAMPLE-27-006",
+      "RecallDate": "2026-05-30T00:00:00",
+      "Title": "PlayPal Recalls MagnaBuild Magnetic Building Sets Due to Magnet Ingestion Hazard (SAMPLE)",
+      "Description": "SAMPLE RECORD. Small, powerful magnets can come loose from the pieces.",
+      "URL": "https://www.cpsc.gov/Recalls",
+      "ConsumerContact": "PlayPal (sample).",
+      "LastPublishDate": "2026-05-30T00:00:00",
+      "Products": [
+        { "Name": "MagnaBuild 64-Piece Magnetic Building Set", "Description": "Magnetic tiles and rods.", "Model": "PP-MB64", "Type": "Toys", "CategoryID": "", "NumberOfUnits": "About 18,000 (sample)" }
+      ],
+      "Injuries": [],
+      "Manufacturers": [{ "Name": "PlayPal Toys (SAMPLE)", "CompanyID": "" }],
+      "Retailers": [], "Importers": [], "Distributors": [],
+      "ManufacturerCountries": [],
+      "ProductUPCs": [{ "UPC": "999990000307" }],
+      "Hazards": [{ "Name": "If a child swallows more than one magnet they can attract each other inside the body and cause serious injury.", "HazardType": "Ingestion", "HazardTypeID": "" }],
+      "Remedies": [{ "Name": "Take the set away from children and contact PlayPal for a refund." }],
+      "RemedyOptions": [{ "Option": "Refund" }]
+    }
+  ]
+}

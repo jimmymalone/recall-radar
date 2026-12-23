@@ -1,0 +1,20 @@
+{
+  "_notice": "SAMPLE DATA. Fictional firms and recalls, hand-made for demos and tests. Shaped like openFDA /device/enforcement.json results. None of these recalls are real.",
+  "meta": { "disclaimer": "Sample data, not from openFDA." },
+  "results": [
+    {
+      "status": "Ongoing", "city": "Samplefield", "state": "MN", "country": "United States",
+      "classification": "Class II", "openfda": {}, "product_type": "Devices",
+      "event_id": "SAMPLE-90301", "recalling_firm": "PulseCheck Medical (SAMPLE)",
+      "voluntary_mandated": "Voluntary: Firm initiated", "initial_firm_notification": "Letter",
+      "distribution_pattern": "Nationwide (sample)",
+      "recall_number": "Z-SAMPLE-0301-2027",
+      "product_description": "PulseCheck Fingertip Pulse Oximeter, Model PC-60, for home use",
+      "product_quantity": "15,000 units (sample)",
+      "reason_for_recall": "Device may display falsely high oxygen readings.",
+      "recall_initiation_date": "20260801", "center_classification_date": "20260820", "report_date": "20260826",
+      "code_info": "Serial numbers PC60-24000 through PC60-26999",
+      "termination_date": "", "more_code_info": ""
+    }
+  ]
+}

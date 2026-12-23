@@ -1,0 +1,11 @@
+CORNER GROCER #0412 (SAMPLE RECEIPT)
+12/19/2026 14:32
+LITTLE SPROUT INFANT FORMULA 12.4OZ LOT LS24C07   29.99
+PULSECHECK PULSE OXIMETER MODEL PC-60            24.99
+PAPER TOWELS 6CT                                  8.49
+CLEARVIEW LUBRICANT EYE DROPS 15ML               11.29
+SUBTOTAL                                         74.76
+TAX                                               4.49
+TOTAL                                            79.25
+VISA ****1234
+THANK YOU FOR SHOPPING

@@ -1,0 +1,34 @@
+{
+  "_notice": "SAMPLE DATA. Fictional firms and recalls, hand-made for demos and tests. Shaped like openFDA /drug/enforcement.json results. None of these recalls are real.",
+  "meta": { "disclaimer": "Sample data, not from openFDA." },
+  "results": [
+    {
+      "status": "Ongoing", "city": "Sampleburg", "state": "NJ", "country": "United States",
+      "classification": "Class II", "openfda": { "brand_name": ["RelieveRx Children's"] }, "product_type": "Drugs",
+      "event_id": "SAMPLE-90201", "recalling_firm": "RelieveRx Pharma (SAMPLE)",
+      "voluntary_mandated": "Voluntary: Firm initiated", "initial_firm_notification": "Letter",
+      "distribution_pattern": "Nationwide (sample)",
+      "recall_number": "D-SAMPLE-0201-2027",
+      "product_description": "RelieveRx Children's Acetaminophen Oral Suspension, 160 mg per 5 mL, 4 fl oz bottle, UPC 999990002019",
+      "product_quantity": "40,000 bottles (sample)",
+      "reason_for_recall": "Dosing cup markings do not match the dosing instructions, which could lead to an overdose.",
+      "recall_initiation_date": "20260910", "center_classification_date": "20260925", "report_date": "20261001",
+      "code_info": "Lot RX5521, RX5522, Exp 08/2028",
+      "termination_date": "", "more_code_info": ""
+    },
+    {
+      "status": "Ongoing", "city": "Sampleport", "state": "FL", "country": "United States",
+      "classification": "Class II", "openfda": { "brand_name": ["ClearView"] }, "product_type": "Drugs",
+      "event_id": "SAMPLE-90202", "recalling_firm": "ClearView Eye Care (SAMPLE)",
+      "voluntary_mandated": "Voluntary: Firm initiated", "initial_firm_notification": "Press Release",
+      "distribution_pattern": "Nationwide (sample)",
+      "recall_number": "D-SAMPLE-0202-2027",
+      "product_description": "ClearView Lubricant Eye Drops, 15 mL bottle",
+      "product_quantity": "75,000 bottles (sample)",
+      "reason_for_recall": "Lack of sterility assurance.",
+      "recall_initiation_date": "20261105", "center_classification_date": "20261118", "report_date": "20261125",
+      "code_info": "All lots within expiry",
+      "termination_date": "", "more_code_info": ""
+    }
+  ]
+}

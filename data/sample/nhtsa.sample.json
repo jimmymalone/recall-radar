@@ -1,0 +1,31 @@
+{
+  "_notice": "SAMPLE DATA. Fictional manufacturers and recalls, hand-made for demos and tests. Shaped like the NHTSA recalls API (api.nhtsa.gov/recalls/recallsByVehicle) results. None of these recalls are real.",
+  "Count": 2,
+  "Message": "Results returned successfully (SAMPLE)",
+  "results": [
+    {
+      "Manufacturer": "SafeHold Juvenile Products (SAMPLE)",
+      "NHTSACampaignNumber": "SAMPLE27C001",
+      "parkIt": false, "parkOutSide": false, "overTheAirUpdate": false,
+      "ReportReceivedDate": "03/09/2026",
+      "Component": "CHILD SEAT",
+      "Summary": "SafeHold (sample) is recalling SH-CV100 Convertible Car Seats. The harness buckle may not latch fully.",
+      "Consequence": "A buckle that is not fully latched can release in a crash, increasing the risk of injury to the child.",
+      "Remedy": "SafeHold will send owners a free replacement buckle.",
+      "Notes": "Sample record.",
+      "ModelYear": "2026", "Make": "SAFEHOLD", "Model": "SH-CV100"
+    },
+    {
+      "Manufacturer": "Zephyr Motors (SAMPLE)",
+      "NHTSACampaignNumber": "SAMPLE27V002",
+      "parkIt": false, "parkOutSide": false, "overTheAirUpdate": true,
+      "ReportReceivedDate": "11/06/2026",
+      "Component": "BACK OVER PREVENTION:CAMERA",
+      "Summary": "Zephyr Motors (sample) is recalling certain 2025 Aria vehicles. The rearview camera image may not display.",
+      "Consequence": "A missing rearview image reduces the driver's view behind the vehicle, increasing the risk of a crash.",
+      "Remedy": "Dealers will update the camera software, free of charge. An over-the-air update is also available.",
+      "Notes": "Sample record.",
+      "ModelYear": "2025", "Make": "ZEPHYR", "Model": "ARIA"
+    }
+  ]
+}

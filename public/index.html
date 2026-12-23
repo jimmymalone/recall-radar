@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recall Radar — check what you own against official recalls</title>
+  <meta name="description" content="Paste an order email, snap a receipt or type a list. Recall Radar checks your products against official safety recalls and explains what to do.">
+  <meta name="theme-color" content="#0b2545">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="24" cy="24" r="13" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".7"/>
+        <circle cx="24" cy="24" r="4" fill="currentColor"/>
+        <path d="M24 24 L40 10" stroke="#ffb703" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>Recall Radar</h1>
+        <p class="tagline">Check the things you own against official safety recalls.</p>
+      </div>
+    </div>
+  </header>
+
+  <div id="demo-banner" class="banner" role="status" hidden>
+    <div class="wrap">
+      <strong>Demo mode.</strong>
+      <span id="demo-banner-text"></span>
+    </div>
+  </div>
+
+  <main id="main" class="wrap">
+    <section class="card" aria-labelledby="input-title">
+      <h2 id="input-title">What would you like to check?</h2>
+      <div class="tabs" role="tablist" aria-label="Input type">
+        <button role="tab" id="tab-text" aria-controls="panel-text" aria-selected="true" data-tab="text">Paste order text</button>
+        <button role="tab" id="tab-photo" aria-controls="panel-photo" aria-selected="false" tabindex="-1" data-tab="photo">Receipt photo</button>
+        <button role="tab" id="tab-list" aria-controls="panel-list" aria-selected="false" tabindex="-1" data-tab="list">Type a list</button>
+      </div>
+
+      <form id="check-form" novalidate>
+        <div class="panel" role="tabpanel" id="panel-text" aria-labelledby="tab-text">
+          <label for="order-text">Paste an order confirmation email or receipt text</label>
+          <textarea id="order-text" rows="8" placeholder="e.g. copy the item lines from an online order email"></textarea>
+          <button type="button" class="link-btn" id="sample-text">Use sample order text</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-photo" aria-labelledby="tab-photo" hidden>
+          <label for="photo">Take or choose a photo of a receipt or product label</label>
+          <input id="photo" type="file" accept="image/png,image/jpeg,image/webp" capture="environment">
+          <p class="hint">Photos are resized in your browser and sent only to this app's server for reading.</p>
+          <img id="photo-preview" alt="Preview of the selected receipt photo" hidden>
+          <button type="button" class="link-btn" id="sample-photo">Use sample receipt photo</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-list" aria-labelledby="tab-list" hidden>
+          <label for="list-text">One product per line: brand, product, and model or lot number if you have it</label>
+          <textarea id="list-text" rows="8" placeholder="Brand Product, model ABC-123"></textarea>
+          <button type="button" class="link-btn" id="sample-list">Use sample list</button>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary" id="check-btn">Check for recalls</button>
+          <span id="busy" class="busy" hidden><span class="spinner" aria-hidden="true"></span> Checking…</span>
+        </div>
+        <p id="form-error" class="error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section id="results" class="results" aria-live="polite" aria-labelledby="results-title" hidden>
+      <div class="results-head">
+        <h2 id="results-title" tabindex="-1">Results</h2>
+        <button type="button" class="btn secondary" id="save-all">Save all to watchlist</button>
+      </div>
+      <ul id="summary" class="summary" aria-label="Summary"></ul>
+      <p id="data-note" class="data-note"></p>
+      <ol id="items" class="items"></ol>
+      <details id="how" class="how">
+        <summary>How this was checked (Nebius Token Factory calls)</summary>
+        <div id="how-body"></div>
+      </details>
+    </section>
+
+    <section class="card" aria-labelledby="watch-title">
+      <div class="results-head">
+        <h2 id="watch-title">Household watchlist</h2>
+        <div class="watch-actions">
+          <button type="button" class="btn secondary" id="recheck">Re-check all</button>
+          <button type="button" class="link-btn danger" id="clear-watch">Clear</button>
+        </div>
+      </div>
+      <p class="hint">Saved only in this browser (localStorage). Nothing is stored on the server.</p>
+      <ul id="watchlist" class="watchlist"></ul>
+      <p id="watch-empty" class="muted">No saved products yet. Run a check and press “Save to watchlist”.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p id="disclaimer">Recall Radar is an aid, not an official notice. Always confirm with the linked official source or the manufacturer.</p>
+      <p>Sources: US CPSC, openFDA (food, drug, device enforcement reports), NHTSA. AI by <strong>Nebius Token Factory</strong>. MIT licensed.</p>
+    </div>
+  </footer>
+
+  <template id="item-tpl">
+    <li class="item">
+      <div class="item-head">
+        <span class="badge"></span>
+        <h3 class="headline"></h3>
+      </div>
+      <dl class="product-facts"></dl>
+      <div class="matches"></div>
+      <ul class="warnings"></ul>
+      <div class="item-actions">
+        <button type="button" class="btn secondary small save-one">Save to watchlist</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

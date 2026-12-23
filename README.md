@@ -1,0 +1,186 @@
+# Recall Radar
+
+**Is anything in your home recalled?** Paste an order email, snap a receipt, or type a list of
+what you own. Recall Radar pulls out the products, checks them against official safety-recall
+records, and tells you in plain English what is recalled, why it matters, and what to do,
+with the evidence and a link to the source for every match.
+
+Built for the **Nebius AI Builder Hackathon**. All AI inference runs on **Nebius Token Factory**.
+
+> **Status: v0.1 prototype.** Out of the box it runs in **demo mode**: a deterministic mock of
+> Token Factory and a small set of **SAMPLE recall records with fictional brands. They are
+> not real recalls.** The UI says so in a banner and on every sample match. Live mode
+> (real models and real agency data) is described below and still needs to be tested.
+
+![Results on mobile](screens/02-results-mobile.png)
+
+## Why
+
+Most recalled products are never returned, often because owners never hear about the recall.
+Recall notices are spread across agencies (CPSC for consumer products, FDA for food, drugs and
+devices, NHTSA for vehicles and car seats) and are written in terms like model numbers, UPCs and
+lot codes that nobody remembers. Recall Radar starts from what people do have, such as receipts,
+order emails and a rough list, and does the matching for them.
+
+## What it does
+
+- **Three ways in:** paste order or receipt text, take a receipt photo, or type a list.
+- **Extracts products:** brand, model, size, UPC, lot/batch code and date, where present.
+- **Matches against official recall data:** US CPSC, openFDA food, drug and device enforcement
+  reports, and NHTSA vehicle and car-seat recalls. Australia's ACCC is planned.
+- **Explains each result:** *Recalled / Check needed / Not affected / No recall found*, with
+  *why it matters*, *what to do* (refund, repair, replace or stop using), what to check next
+  ("look for lot GL4471 on the bag"), and a source link.
+- **Shows its evidence:** every match comes with a confidence score and a field-by-field table
+  (brand ✓, model ✓, lot ?, …). **A match is never claimed without a source record.**
+- **Household watchlist:** results can be saved in the browser (localStorage, nothing stored on
+  the server) and re-checked later with one click.
+
+## How Nebius Token Factory is used
+
+All model calls go **directly** to the Token Factory OpenAI-compatible REST API
+(`https://api.tokenfactory.eu-south1.nebius.com/v1/`, Bearer auth with `NEBIUS_API_KEY`).
+There is no SDK, router or third-party proxy. The client is about 100 lines in
+[`src/nebius/client.js`](src/nebius/client.js).
+
+| # | Role (`config.js`) | Token Factory API | Default model (first match in catalogue wins) | What it does |
+|---|---|---|---|---|
+| 1 | `vision` | `POST /v1/chat/completions` with `image_url` | `Qwen/Qwen2.5-VL-72B-Instruct` → `google/gemma-3-27b-it` → `nvidia/Nemotron-Nano-VL-12B-V2` | Transcribes a receipt or label photo |
+| 2 | `extract` | `POST /v1/chat/completions` with `response_format: json_object` | `meta-llama/Llama-3.3-70B-Instruct` → `Qwen/Qwen3-235B-A22B-Instruct-2507` → Nemotron Super | Text → structured product JSON |
+| 3 | `embed` | `POST /v1/embeddings` | `Qwen/Qwen3-Embedding-8B` → `BAAI/bge-en-icl` → `BAAI/bge-multilingual-gemma2` | Dense retrieval of candidate recall records |
+| 4 | `rerank` | `POST /v1/chat/completions` (reasoning) | **NVIDIA Nemotron**: `nvidia/Llama-3_3-Nemotron-Super-49B-v1_5` → `nvidia/Llama-3_1-Nemotron-Ultra-253B-v1` → `nvidia/NVIDIA-Nemotron-Nano-9B-v2` | Judges each candidate and writes the plain-English explanation |
+| – | startup | `GET /v1/models` | – | Checks the catalogue and resolves each role to a model that exists |
+
+**Startup model check.** On boot the server calls `GET /v1/models` and resolves each role in
+this order: the `RR_MODEL_*` env override (if it is listed), then the configured candidates,
+then a preferred pattern (`/nemotron/i` for re-ranking), then a fallback pattern. Run
+`npm run models` to see the catalogue and what each role resolves to. *The default names above
+were not checked against the live catalogue from the build machine. The startup check exists
+for this reason.*
+
+**NVIDIA Nemotron.** The re-rank and explain step prefers **NVIDIA Nemotron** reasoning models.
+They are the first candidates, and `/nemotron/i` is also the preferred fallback pattern, so a
+Nemotron model is chosen whenever the catalogue has one. Nemotron's reasoning switch is set
+through the system prompt (`/no_think` by default for speed, `RR_RERANK_THINKING=on` for
+`/think`). `<think>` blocks are removed before the JSON is parsed. `/api/status` reports
+`nvidiaRerank: true` when a Nemotron model was picked.
+
+### Guard-rails (why you can trust a match)
+
+1. **Hybrid retrieval.** Embedding similarity (top-K) is combined with exact identifier
+   lookup, so a record with the same model number, UPC or lot code is always a candidate.
+2. **No invented identifiers.** Any model, UPC or lot code that the extraction model returns
+   but that does not appear in the source text is dropped, and the user is told.
+3. **Closed world.** The re-ranker can only refer to candidate ids it was given. Any other id
+   is discarded and counted.
+4. **Evidence-anchored confidence.** Confidence = 70 % deterministic field evidence + 30 %
+   model verdict. **"Recalled" also requires a hard identifier match** (model, UPC, lot, or an
+   "all lots" recall). The model alone cannot raise a result to "Recalled".
+5. **Graceful failure.** If the reasoning model errors, results fall back to the evidence and
+   the official record's own hazard and remedy text, labelled as such.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  U["Browser (vanilla JS)<br/>paste text · photo · list<br/>watchlist in localStorage"] -->|POST /api/check| S[Node server<br/>src/server.js]
+  subgraph P[Pipeline src/pipeline]
+    I[1 ingest<br/>validate input] --> E[2 extract]
+    E --> R[3 retrieve<br/>dense + exact IDs]
+    R --> K[4 re-rank / explain<br/>+ field evidence]
+    K --> O[5 report]
+  end
+  S --> I
+  E -- "VLM: receipt photo → text" --> NF
+  E -- "LLM JSON mode: text → products" --> NF
+  R -- "embeddings" --> NF
+  K -- "NVIDIA Nemotron reasoning" --> NF
+  NF[(Nebius Token Factory<br/>/v1/chat/completions<br/>/v1/embeddings<br/>/v1/models)]
+  D[(Recall records<br/>SAMPLE fixtures or LIVE cache)] --> R
+  L[scripts/fetch-live.mjs] -->|CPSC · openFDA| D
+  K -. query-time .-> N[NHTSA recallsByVehicle]
+  O -->|JSON report| U
+```
+
+| Stage | File | Unit tests |
+|---|---|---|
+| ingest | `src/pipeline/ingest.js` | `test/ingest.test.js` |
+| extract | `src/pipeline/extract.js` | `test/extract.test.js` |
+| retrieve | `src/pipeline/retrieve.js` | `test/retrieve.test.js` |
+| re-rank / explain | `src/pipeline/rerank.js`, `evidence.js` | `test/rerank.test.js`, `test/evidence.test.js` |
+| report | `src/pipeline/report.js` | `test/pipeline.test.js` |
+| Token Factory client + model check | `src/nebius/*` | `test/nebius-client.test.js`, `test/models.test.js` |
+| recall data (normalisers, live fetchers) | `src/data/*` | `test/data.test.js` |
+| HTTP API | `src/server.js` | `test/server.test.js` |
+
+## Setup and run
+
+Requires **Node.js 20+**. There are **no runtime dependencies** (no `npm install` needed to run).
+
+```bash
+npm start            # http://localhost:8787, demo mode if NEBIUS_API_KEY is unset
+npm test             # 62 unit/integration tests (node --test), all offline
+npm run smoke        # headless Chromium smoke test, writes screens/*.png (needs Playwright)
+npm run models       # list the Token Factory catalogue and show model-role resolution
+npm run fetch:live   # download real CPSC + openFDA recalls into data/cache/ (default: last 730 days)
+```
+
+On Windows (PowerShell), the same commands work. To set the key for one session:
+`$env:NEBIUS_API_KEY="..."`, or put it in `.env` (copy `.env.example`).
+
+The smoke test needs Playwright: `npm i -D playwright && npx playwright install chromium`
+(or a global install on `NODE_PATH`).
+
+### Environment variables
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `NEBIUS_API_KEY` | *(unset → demo mode)* | Token Factory key. Read from the environment or `.env` only. It is never logged or sent to the browser |
+| `NEBIUS_BASE_URL` | `https://api.tokenfactory.eu-south1.nebius.com/v1/` | Endpoint |
+| `RR_MODEL_VISION` / `_EXTRACT` / `_EMBED` / `_RERANK` | see table above | Per-role model overrides |
+| `RR_RERANK_THINKING` | `off` | `on` sends `/think` to Nemotron |
+| `RECALL_DATA` | `sample` | `sample` or `live` |
+| `OPENFDA_API_KEY` | – | Optional, higher openFDA rate limits |
+| `PORT`, `HOST` | `8787`, `0.0.0.0` | Server |
+| `RR_RATE_LIMIT` | `20` | `/api/check` requests per IP per minute |
+| `RR_TOP_K` | `5` | Retrieval candidates per product |
+| `RR_FORCE_MOCK` | – | `1` forces the mock client even with a key |
+
+## Mock vs live
+
+| | Demo / mock (default) | Live |
+|---|---|---|
+| Inference | `src/nebius/mock.js`: deterministic; rule-based extraction, hashed bag-of-words embeddings, a rule-based "re-ranker"; returns a fixed transcription for any photo | Nebius Token Factory (real models) |
+| Recall data | `data/sample/*.sample.json`: **14 fictional SAMPLE records** in the shape of the CPSC Recall API, openFDA enforcement and NHTSA recalls API | `npm run fetch:live` → CPSC + openFDA (food, drug, device) into `data/cache/recalls.live.json`; NHTSA queried at check time for vehicles |
+| Source links | Agency index pages (sample records have no real record page) | Record URLs (CPSC `URL`, openFDA query by `recall_number`, NHTSA campaign page) |
+| UI | Yellow **Demo mode** banner + "SAMPLE RECORD" tag on every match | No banner when the key and live data are both set |
+
+Embeddings for live data are cached in `data/cache/embeddings.<model>.json`, so each record is
+embedded only once.
+
+## API
+
+- `GET /api/status`: client mode, resolved models, Nemotron flag, data mode and record count
+- `POST /api/check`: body `{ "text": "..." }`, `{ "image": "data:image/jpeg;base64,..." }`
+  or `{ "items": [{ "name": "...", "brand": "...", "model": "...", "lot": "..." }] }`.
+  Returns the report JSON (items, matches, evidence, pipeline calls and timings).
+- `GET /api/samples`: sample inputs for the demo buttons.
+
+## Limitations (v0.1)
+
+- **Not tested against the live services yet.** The build machine could not reach Token
+  Factory or the agency APIs. The live code paths are unit-tested with fake HTTP responses only.
+- Default model ids are best guesses. Run `npm run models` and set `RR_MODEL_*` if needed.
+- Sample data is fictional and small (14 records). Real recall text is much messier (lot
+  ranges, "all lots", date windows), and the openFDA lot and model parsers are heuristics.
+- NHTSA has no bulk JSON feed. Vehicles are checked per make, model and year at query time.
+  Car-seat equipment recalls need NHTSA's flat-file download (planned for v0.2).
+- US agencies only. Australia (ACCC Product Safety) is planned.
+- The demo-mode extractor is rule-based and much weaker than the real LLM (for example, it
+  takes the first word as the brand).
+- Recall Radar is a helper, **not an official notice**. Always confirm with the linked source
+  or the manufacturer.
+
+## Licence
+
+[MIT](LICENSE) © 2026 James Malone
