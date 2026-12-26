@@ -1,8 +1,14 @@
 # Recall Radar: plan to v0.2 and submission
 
 Deadline: **11 Mar 2027** (Devpost, Nebius AI Builder Hackathon).
-v0.1 (this repo) is a full pipeline in mock/sample mode: 62 offline tests and a Playwright smoke test.
+v0.1 was a full pipeline in mock/sample mode: 62 offline tests and a Playwright smoke test.
+v0.2 adds the static browser demo (`docs/`, GitHub Pages), [`VIDEO_SCRIPT.md`](VIDEO_SCRIPT.md)
+and the Devpost draft [`DEVPOST.md`](DEVPOST.md); 70 offline tests and two Playwright tests.
 Nothing has been run against the live services yet.
+
+**When the key arrives (about a day):** work through section 1, fill the `[[LIVE: …]]`
+placeholders in `DEVPOST.md` and `VIDEO_SCRIPT.md`, record the shots marked **LIVE KEY**, then
+enable GitHub Pages on `/docs`.
 
 ## 1. Live testing checklist (owner's Windows PC)
 
@@ -50,6 +56,8 @@ SAMPLE banner unless live data is loaded.
 
 ## 4. Video script outline (≤ 3 min)
 
+Superseded by the full shot list in [`VIDEO_SCRIPT.md`](VIDEO_SCRIPT.md).
+
 1. **0:00–0:20 Hook.** "Millions of recalled products stay in homes because nobody connects the recall notice to the thing in the cupboard." Show a baby sleeper, a jar of peanut butter, a receipt.
 2. **0:20–0:50 Demo 1: paste an order email.** Results appear: Recalled / Check needed / No recall. Open one card: why it matters, what to do, the evidence table, the source link.
 3. **0:50–1:15 Demo 2: receipt photo on a phone.** Show the transcript the vision model read, then the matched lot code.
@@ -61,6 +69,8 @@ SAMPLE banner unless live data is loaded.
 Record with live mode and live data if possible. If sample data is shown, keep the SAMPLE banner visible and say so.
 
 ## 5. Devpost story draft
+
+Superseded by the full draft in [`DEVPOST.md`](DEVPOST.md).
 
 **Inspiration.** Recall notices exist, but they are written for regulators, not parents. They
 list model numbers and lot codes nobody remembers, spread across several agencies. We wanted to

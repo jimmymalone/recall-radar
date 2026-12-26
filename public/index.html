@@ -6,8 +6,8 @@
   <title>Recall Radar — check what you own against official recalls</title>
   <meta name="description" content="Paste an order email, snap a receipt or type a list. Recall Radar checks your products against official safety recalls and explains what to do.">
   <meta name="theme-color" content="#0b2545">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -53,7 +53,7 @@
         <div class="panel" role="tabpanel" id="panel-photo" aria-labelledby="tab-photo" hidden>
           <label for="photo">Take or choose a photo of a receipt or product label</label>
           <input id="photo" type="file" accept="image/png,image/jpeg,image/webp" capture="environment">
-          <p class="hint">Photos are resized in your browser and sent only to this app's server for reading.</p>
+          <p class="hint" id="photo-hint">Photos are resized in your browser and sent only to this app's server for reading.</p>
           <img id="photo-preview" alt="Preview of the selected receipt photo" hidden>
           <button type="button" class="link-btn" id="sample-photo">Use sample receipt photo</button>
         </div>
@@ -122,6 +122,6 @@
     </li>
   </template>
 
-  <script src="/app.js" type="module"></script>
+  <script src="app.js" type="module"></script>
 </body>
 </html>

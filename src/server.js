@@ -10,6 +10,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { config } from '../config.js';
 import { createEngine } from './engine.js';
+import { SAMPLE_LIST_TEXT, SAMPLE_RECEIPT_IMAGE } from './data/sample-inputs.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const publicDir = path.join(root, 'public');
@@ -75,12 +76,12 @@ function rateLimiter({ windowMs = 60000, max = 20 } = {}) {
   };
 }
 
-function loadSamples() {
+export function loadSamples() {
   const read = (f) => readFileSync(path.join(root, 'data/sample', f), 'utf8');
   return {
     orderText: read('order-email.sample.txt'),
-    listText: 'TinyTrek Fold&Go stroller, model TT-FG3\nSafeHold SH-CV100 convertible car seat\nPlayPal MagnaBuild 64-piece magnet set\nHearthCo ceramic space heater model HC-1600\nGreenLeaf organic baby spinach 5 oz',
-    receiptImage: '/samples/receipt-sample.png',
+    listText: SAMPLE_LIST_TEXT,
+    receiptImage: SAMPLE_RECEIPT_IMAGE,
   };
 }
 

@@ -11,7 +11,8 @@
 // The candidate names below are best guesses at the Token Factory catalogue and MUST be
 // confirmed with `npm run models` on a machine that can reach the API.
 
-const env = process.env;
+// `globalThis.process` guard: this file is also loaded by the static browser demo (docs/).
+const env = globalThis.process?.env ?? {};
 
 export const config = {
   nebius: {

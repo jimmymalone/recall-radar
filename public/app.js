@@ -36,6 +36,8 @@ function el(tag, attrs = {}, ...children) {
 }
 
 async function api(path, body) {
+  // Static demo (docs/): src/demo/browser.js installs RR_API, which runs the pipeline in the page.
+  if (window.RR_API) return window.RR_API(path, body);
   const res = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
@@ -328,6 +330,16 @@ $('#clear-watch').addEventListener('click', () => {
   renderWatch();
   try {
     const st = await api('/api/status');
+    if (st.banner) {
+      $('#demo-banner strong').textContent = st.banner.title;
+      $('#demo-banner-text').textContent = ' ' + st.banner.detail;
+      $('#demo-banner').hidden = false;
+    }
+    if (st.staticDemo) {
+      $('#photo-hint').textContent =
+        'Demo: your photo stays in this browser, and any photo is read as the sample receipt (recorded mock output).';
+      return;
+    }
     const parts = [];
     if (st.demo) parts.push('No Nebius API key is set, so the AI steps are simulated by a deterministic mock.');
     if (st.data.mode === 'sample') parts.push('Recall records are SAMPLE data with fictional brands — they are not real recalls.');

@@ -7,10 +7,13 @@ with the evidence and a link to the source for every match.
 
 Built for the **Nebius AI Builder Hackathon**. All AI inference runs on **Nebius Token Factory**.
 
-> **Status: v0.1 prototype.** Out of the box it runs in **demo mode**: a deterministic mock of
+> **Status: v0.2 prototype.** Out of the box it runs in **demo mode**: a deterministic mock of
 > Token Factory and a small set of **SAMPLE recall records with fictional brands. They are
 > not real recalls.** The UI says so in a banner and on every sample match. Live mode
 > (real models and real agency data) is described below and still needs to be tested.
+>
+> **Try it in the browser:** a static demo (no server, no API key) is built into [`docs/`](docs/)
+> for GitHub Pages. See [Static demo](#static-demo-github-pages).
 
 ![Results on mobile](screens/02-results-mobile.png)
 
@@ -112,6 +115,7 @@ flowchart LR
 | Token Factory client + model check | `src/nebius/*` | `test/nebius-client.test.js`, `test/models.test.js` |
 | recall data (normalisers, live fetchers) | `src/data/*` | `test/data.test.js` |
 | HTTP API | `src/server.js` | `test/server.test.js` |
+| static browser demo | `src/demo/*`, `scripts/build-static.mjs` | `test/static-demo.test.js`, `scripts/static-smoke.mjs` |
 
 ## Setup and run
 
@@ -119,8 +123,10 @@ Requires **Node.js 20+**. There are **no runtime dependencies** (no `npm install
 
 ```bash
 npm start            # http://localhost:8787, demo mode if NEBIUS_API_KEY is unset
-npm test             # 62 unit/integration tests (node --test), all offline
-npm run smoke        # headless Chromium smoke test, writes screens/*.png (needs Playwright)
+npm test             # 70 unit/integration tests (node --test), all offline
+npm run smoke        # headless Chromium smoke test, writes screens/01-03*.png (needs Playwright)
+npm run build:static # build the static browser demo into docs/ (GitHub Pages)
+npm run smoke:static # build + serve the static demo under /recall-radar/ and test it in Chromium
 npm run models       # list the Token Factory catalogue and show model-role resolution
 npm run fetch:live   # download real CPSC + openFDA recalls into data/cache/ (default: last 730 days)
 ```
@@ -158,6 +164,32 @@ The smoke test needs Playwright: `npm i -D playwright && npx playwright install 
 Embeddings for live data are cached in `data/cache/embeddings.<model>.json`, so each record is
 embedded only once.
 
+## Static demo (GitHub Pages)
+
+`npm run build:static` writes a self-contained site to **`docs/`**. It is the same frontend as
+`public/` plus the pipeline modules, run **entirely in the browser**:
+
+- The pipeline (`src/pipeline/run.js`) and the deterministic mock client
+  (`src/nebius/mock-core.js`) are loaded as plain ES modules. The build walks the import graph
+  from `src/demo/browser.js` and fails if any module needs a Node built-in.
+- `docs/demo-data.json` holds the 14 SAMPLE records and the recorded mock output (the receipt
+  transcription the vision step replays for any photo).
+- `public/app.js` calls `window.RR_API` instead of `fetch('/api/…')` when the demo shim is
+  present, so the UI code is shared, not forked.
+- A banner says **"Demo mode: sample data, AI steps replayed from recorded mock output."** It is
+  in the HTML itself, so it shows even before the scripts run. Nothing leaves the browser: the
+  Playwright test fails if the page requests anything outside its own origin.
+
+To publish: GitHub → Settings → Pages → *Deploy from a branch* → `main` / **`/docs`**. All paths
+are relative, so it works at `https://<user>.github.io/recall-radar/`. ES modules do not load
+from `file://`, so to try it locally serve the folder (for example `npx serve docs`).
+`test/static-demo.test.js` fails if `docs/` is out of date with the sources: rerun
+`npm run build:static` and commit `docs/` after changing `public/` or the pipeline.
+
+| Static demo, mobile | Static demo, desktop |
+|---|---|
+| ![](screens/05-static-demo-results-mobile.png) | ![](screens/06-static-demo-desktop.png) |
+
 ## API
 
 - `GET /api/status`: client mode, resolved models, Nemotron flag, data mode and record count
@@ -166,7 +198,7 @@ embedded only once.
   Returns the report JSON (items, matches, evidence, pipeline calls and timings).
 - `GET /api/samples`: sample inputs for the demo buttons.
 
-## Limitations (v0.1)
+## Limitations (v0.2)
 
 - **Not tested against the live services yet.** The build machine could not reach Token
   Factory or the agency APIs. The live code paths are unit-tested with fake HTTP responses only.
@@ -178,6 +210,8 @@ embedded only once.
 - US agencies only. Australia (ACCC Product Safety) is planned.
 - The demo-mode extractor is rule-based and much weaker than the real LLM (for example, it
   takes the first word as the brand).
+- The static demo only ever runs the mock: it never calls Token Factory (the key must stay on
+  a server).
 - Recall Radar is a helper, **not an official notice**. Always confirm with the linked source
   or the manufacturer.
 
