@@ -21,7 +21,10 @@ the notes in *italics* when done.
 
 Products get recalled every week: infant sleepers, space heaters, peanut butter, eye drops.
 Many are never returned, often because their owners never hear about the recall, or can't tell
-whether *their* one is affected. Recall notices are written for regulators. They list model
+whether *their* one is affected. In CPSC's own analysis of 865 closed recalls (FY2013–FY2016),
+recalls announced by press release had a consumer-level correction rate of just 6%
+([CPSC Recall Effectiveness Workshop, recall data](https://www.slideshare.net/slideshow/cpsc-recall-effectiveness-workshop-recall-data/78744492)).
+Recall notices are written for regulators. They list model
 numbers, UPCs and lot codes that nobody remembers, and they are spread across several agencies
 (CPSC, FDA, NHTSA). We wanted to start from what people do have, such as a receipt, an order
 confirmation or a rough list, and let AI do the matching, without ever overclaiming.
@@ -38,7 +41,8 @@ confirmation or a rough list, and let AI do the matching, without ever overclaim
 - **Shows its evidence:** a confidence score and a field-by-field table (brand ✓, model ✓,
   lot ?). A match is never claimed without a source record.
 - **Household watchlist:** save products in the browser (nothing stored on the server) and
-  re-check them all with one tap.
+  re-check them all with one tap, plus a weekly calendar reminder (`.ics`) that links back to
+  the app.
 - **Static demo:** the whole pipeline also runs client-side on sample data, so judges can try it
   without a key. It is clearly labelled "Demo mode: sample data, AI steps replayed from recorded
   mock output".
@@ -116,7 +120,7 @@ Claude is a build tool only: all of the app's own AI inference runs on Nebius To
 ## Accomplishments that we're proud of
 
 - An end-to-end pipeline where every match comes with its evidence and an official source.
-- 70 offline tests covering every stage, plus two headless-browser tests (server app and
+- 74 offline tests covering every stage, plus two headless-browser tests (server app and
   static demo).
 - Zero runtime dependencies, and an accessible, mobile-first UI.
 
@@ -127,7 +131,7 @@ Claude is a build tool only: all of the app's own AI inference runs on Nebius To
 ## What's next
 
 - Australia's ACCC Product Safety recalls and NHTSA car-seat (equipment) recalls.
-- Scheduled re-checks with a reminder, and watchlist sharing across a household.
+- Automatic scheduled re-checks (today it is a weekly calendar reminder), and watchlist sharing across a household.
 - "This isn't my product" feedback to tune the thresholds.
 - Streaming progress so each stage shows as it finishes.
 - Hosting the app on Nebius, next to the models.

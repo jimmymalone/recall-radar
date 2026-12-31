@@ -1,5 +1,7 @@
 // Recall Radar frontend — vanilla JS, no build step, no external requests.
 
+import { buildRecheckIcs, appUrlFrom, ICS_FILENAME } from './ics.js';
+
 const $ = (sel, el = document) => el.querySelector(sel);
 const WATCH_KEY = 'recallRadar.watchlist.v1';
 
@@ -300,6 +302,7 @@ function renderWatch() {
   const list = loadWatch();
   $('#watch-empty').hidden = list.length > 0;
   $('#recheck').disabled = !list.length;
+  $('#remind-weekly').disabled = !list.length;
   $('#watchlist').replaceChildren(
     ...list.map((w, i) => {
       const st = STATUS[w.lastStatus] || STATUS.clear;
@@ -320,6 +323,15 @@ $('#save-all').addEventListener('click', () => lastReport && addToWatch(lastRepo
 $('#recheck').addEventListener('click', () => {
   const list = loadWatch();
   if (list.length) runCheck({ items: list.map((w) => w.product) });
+});
+$('#remind-weekly').addEventListener('click', () => {
+  const ics = buildRecheckIcs({ appUrl: appUrlFrom(location.href), items: loadWatch() });
+  const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+  const a = el('a', { href: url, download: ICS_FILENAME, hidden: true });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 $('#clear-watch').addEventListener('click', () => {
   if (confirm('Remove all saved products from this browser?')) saveWatch([]);

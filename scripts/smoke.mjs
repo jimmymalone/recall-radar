@@ -1,6 +1,6 @@
 // Headless smoke test: boots the server in MOCK + SAMPLE mode, drives the text-paste flow in
 // Chromium and writes screenshots to screens/. Exit code 1 on any failed check.
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { loadPlaywright } from './playwright.mjs';
 import { createEngine } from '../src/engine.js';
@@ -59,7 +59,7 @@ try {
   await ctx.close();
 
   // ---- Desktop: list flow + watchlist re-check ----
-  const ctx2 = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2 });
+  const ctx2 = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2, acceptDownloads: true });
   const p2 = await ctx2.newPage();
   await p2.goto(base + '/');
   await p2.click('#tab-list');
@@ -74,6 +74,10 @@ try {
   await p2.waitForSelector('#busy', { state: 'hidden' });
   await p2.waitForSelector('#watchlist .watch-item');
   check((await p2.locator('#watchlist .watch-item').count()) === 5, 'watchlist lists 5 saved items after re-check');
+  const [dl] = await Promise.all([p2.waitForEvent('download'), p2.click('#remind-weekly')]);
+  const icsText = readFileSync(await dl.path(), 'utf8');
+  check(dl.suggestedFilename().endsWith('.ics') && icsText.includes('RRULE:FREQ=WEEKLY') && icsText.includes('URL:' + base + '/'),
+    `"Remind me to recheck weekly" downloads a weekly .ics linking back to the app (${dl.suggestedFilename()})`);
   await p2.click('#how summary');
   await p2.screenshot({ path: outDir + '03-desktop-list-watchlist.png', fullPage: true });
   await ctx2.close();

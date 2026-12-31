@@ -37,7 +37,8 @@ order emails and a rough list, and does the matching for them.
 - **Shows its evidence:** every match comes with a confidence score and a field-by-field table
   (brand ✓, model ✓, lot ?, …). **A match is never claimed without a source record.**
 - **Household watchlist:** results can be saved in the browser (localStorage, nothing stored on
-  the server) and re-checked later with one click.
+  the server) and re-checked later with one click. **Remind me to recheck weekly** downloads an
+  `.ics` calendar event that repeats weekly and links back to the app.
 
 ## How Nebius Token Factory is used
 
@@ -123,7 +124,7 @@ Requires **Node.js 20+**. There are **no runtime dependencies** (no `npm install
 
 ```bash
 npm start            # http://localhost:8787, demo mode if NEBIUS_API_KEY is unset
-npm test             # 70 unit/integration tests (node --test), all offline
+npm test             # 74 unit/integration tests (node --test), all offline
 npm run smoke        # headless Chromium smoke test, writes screens/01-03*.png (needs Playwright)
 npm run build:static # build the static browser demo into docs/ (GitHub Pages)
 npm run smoke:static # build + serve the static demo under /recall-radar/ and test it in Chromium

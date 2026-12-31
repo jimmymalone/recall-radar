@@ -107,7 +107,7 @@ try {
   await ctx.close();
 
   // ---- Desktop: list flow + watchlist re-check ----
-  const ctx2 = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+  const ctx2 = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1, acceptDownloads: true });
   const p2 = await ctx2.newPage();
   const w2 = watch(p2);
   await p2.goto(base);
@@ -122,6 +122,10 @@ try {
   await p2.click('#recheck');
   await p2.waitForSelector('#busy', { state: 'hidden' });
   check((await p2.locator('#watchlist .watch-item').count()) === 5, 'watchlist re-check lists 5 items');
+  const [dl] = await Promise.all([p2.waitForEvent('download'), p2.click('#remind-weekly')]);
+  const icsText = readFileSync(await dl.path(), 'utf8');
+  check(dl.suggestedFilename().endsWith('.ics') && icsText.includes('RRULE:FREQ=WEEKLY') && icsText.includes('URL:' + base),
+    `"Remind me to recheck weekly" downloads a weekly .ics linking back to the app (${dl.suggestedFilename()})`);
   await p2.click('#how summary');
   await p2.screenshot({ path: outDir + '06-static-demo-desktop.png', fullPage: true });
   check(w2.errors.length === 0 && w2.foreign.length === 0, 'desktop: no console errors or foreign requests');

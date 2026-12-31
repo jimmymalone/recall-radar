@@ -70,7 +70,7 @@ textarea { resize: vertical; min-height: 140px; }
 
 .results-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
 .results-head h2 { margin: 0; }
-.watch-actions { display: flex; gap: 12px; align-items: center; }
+.watch-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .summary { list-style: none; padding: 0; margin: 8px 0; display: flex; gap: 8px; flex-wrap: wrap; }
 .chip { padding: 4px 12px; border-radius: 999px; font-size: .9rem; border: 1px solid currentColor; }
 .data-note { color: var(--muted); font-size: .92rem; margin: 4px 0 12px; }
