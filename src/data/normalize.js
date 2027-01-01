@@ -82,7 +82,8 @@ export function extractModels(text) {
 
 const sizesIn = (...texts) => uniq(texts.flatMap((t) => String(t || '').match(SIZE_RE) || []));
 
-function searchText(r) {
+/** The text a record is embedded and searched by. Exported so hand-built records (eval/recalls.json) match. */
+export function searchText(r) {
   return [r.title, r.brands.join(' '), r.products.map((p) => `${p.name} ${p.model || ''}`).join(' '), r.models.join(' '), r.hazard]
     .join(' | ')
     .replace(/\(sample\)/gi, '')

@@ -120,7 +120,7 @@ Claude is a build tool only: all of the app's own AI inference runs on Nebius To
 ## Accomplishments that we're proud of
 
 - An end-to-end pipeline where every match comes with its evidence and an official source.
-- 74 offline tests covering every stage, plus two headless-browser tests (server app and
+- 81 offline tests covering every stage, plus two headless-browser tests (server app and
   static demo).
 - Zero runtime dependencies, and an accessible, mobile-first UI.
 

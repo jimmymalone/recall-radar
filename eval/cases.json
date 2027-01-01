@@ -1,0 +1,490 @@
+{
+  "_notice": "Recall Radar accuracy eval: 30 consumer-style product lines labelled against REAL recall notices (eval/recalls.json). Labels: recalled | check (needs a lot/model/serial/date check) | not_affected (a recall exists for the brand but these details are outside it) | no_recall. Labels are relative to the notices in eval/recalls.json; unrelated items were chosen because no notice in the set covers them.",
+  "labels": [
+    "recalled",
+    "check",
+    "not_affected",
+    "no_recall"
+  ],
+  "cases": [
+    {
+      "id": "c01",
+      "group": "recall",
+      "input": "Anker Power Bank, Model A1257, Black — Qty: 1 — $29.99",
+      "expected": "recalled",
+      "expectedRecordId": "cpsc:25-466",
+      "source": {
+        "agency": "CPSC",
+        "notice": "25-466",
+        "date": "2025-09-18",
+        "url": "https://www.cpsc.gov/Recalls/2025/Anker-Power-Banks-Recalled-Due-to-Fire-and-Burn-Hazards-Manufactured-by-Anker-Innovations-1",
+        "identifiers": {
+          "model": "A1257"
+        }
+      },
+      "note": "A1257 is one of the five recalled models."
+    },
+    {
+      "id": "c02",
+      "group": "recall",
+      "input": "NINJA FOODI PRESSURE COOKER OP302 ........ 199.99",
+      "expected": "recalled",
+      "expectedRecordId": "cpsc:25-247",
+      "source": {
+        "agency": "CPSC",
+        "notice": "25-247",
+        "date": "2025-05-01",
+        "url": "https://www.cpsc.gov/Recalls/2025/SharkNinja-Recalls-1-8-Million-Foodi-Multi-Function-Pressure-Cookers-Due-to-Burn-Hazard-Serious-Burn-Injuries-Reported",
+        "identifiers": {
+          "model": "OP302"
+        }
+      },
+      "note": "OP302 is in the OP300 series list."
+    },
+    {
+      "id": "c03",
+      "group": "recall",
+      "input": "Stanley Switchback Travel Mug 16 oz, Black (Item # 20-01436)   $30.00",
+      "expected": "recalled",
+      "expectedRecordId": "cpsc:25-063",
+      "source": {
+        "agency": "CPSC",
+        "notice": "25-063",
+        "date": "2024-12-12",
+        "url": "https://www.cpsc.gov/Recalls/2025/Stanley-Recalls-2-6-Million-Switchback-and-Trigger-Action-Travel-Mugs-Due-to-Burn-Hazard",
+        "identifiers": {
+          "id": "20-01436",
+          "size": "16 oz"
+        }
+      },
+      "note": "20-01436 is a recalled Switchback 16 oz ID."
+    },
+    {
+      "id": "c04",
+      "group": "recall",
+      "input": "Igloo 90 Qt Flip & Tow Rolling Cooler model 34143 (date code 06/21)  $109.99",
+      "expected": "recalled",
+      "expectedRecordId": "cpsc:25-136",
+      "source": {
+        "agency": "CPSC",
+        "notice": "25-136",
+        "date": "2025-02-13",
+        "url": "https://www.cpsc.gov/Recalls/2025/Igloo-Recalls-More-Than-One-Million-90-Quart-Rolling-Coolers-Due-to-Fingertip-Amputation-and-Crushing-Hazards",
+        "identifiers": {
+          "model": "34143",
+          "dateCode": "06/2021"
+        }
+      },
+      "note": "Listed SKU, made before January 2024."
+    },
+    {
+      "id": "c05",
+      "group": "recall",
+      "input": "Cuisinart Compact Blender & Juice Extractor CBJ-450 - delivered Dec 2021",
+      "expected": "recalled",
+      "expectedRecordId": "cpsc:23-056",
+      "source": {
+        "agency": "CPSC",
+        "notice": "23-056",
+        "date": "2022-12-01",
+        "url": "https://www.cpsc.gov/Recalls/2023/Conair-Recalls-Cuisinart-Compact-Blender-and-Juice-Extractor-Combos-Due-to-Laceration-Hazard",
+        "identifiers": {
+          "model": "CBJ-450"
+        }
+      },
+      "note": "Only model in the notice."
+    },
+    {
+      "id": "c06",
+      "group": "recall",
+      "input": "Peloton Bike (PL01) — order delivered 2019",
+      "expected": "recalled",
+      "expectedRecordId": "cpsc:23-201",
+      "source": {
+        "agency": "CPSC",
+        "notice": "23-201",
+        "date": "2023-05-11",
+        "url": "https://www.cpsc.gov/Recalls/2023/Peloton-Recalls-Two-Million-Exercise-Bikes-Due-to-Fall-and-Injury-Hazards",
+        "identifiers": {
+          "model": "PL01"
+        }
+      },
+      "note": "All PL01 bikes are covered."
+    },
+    {
+      "id": "c07",
+      "group": "recall",
+      "input": "Fisher-Price Snuga Swing GKH44 grey   $159.99",
+      "expected": "recalled",
+      "expectedRecordId": "cpsc:25-009",
+      "source": {
+        "agency": "CPSC",
+        "notice": "25-009",
+        "date": "2024-10-10",
+        "url": "https://www.cpsc.gov/Recalls/2025/Fisher-Price-Recalls-More-than-2-Million-Snuga-Infant-Swings-Due-to-Suffocation-Hazard-After-5-Deaths-Reported",
+        "identifiers": {
+          "model": "GKH44"
+        }
+      },
+      "note": "GKH44 is one of 21 recalled Snuga models."
+    },
+    {
+      "id": "c08",
+      "group": "recall",
+      "input": "WanaBana Apple Cinnamon Fruit Puree 2.5oz 3pk  lot 01023:17   $3.49",
+      "expected": "recalled",
+      "expectedRecordId": "openfda-food:press-2023-11-09-wanabana",
+      "source": {
+        "agency": "FDA",
+        "notice": "press-2023-11-09-wanabana",
+        "date": "2023-11-09",
+        "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/wanabana-recalls-wanabana-weis-and-schnucks-apple-cinnamon-fruit-puree-pouches-cinnamon-apple-sauce",
+        "identifiers": {
+          "lot": "01023:17",
+          "lotScope": "all lots"
+        }
+      },
+      "note": "Expanded recall covers all WanaBana apple cinnamon lots."
+    },
+    {
+      "id": "c09",
+      "group": "recall",
+      "input": "SCHNUCKS CINN APPLE SAUCE 90G POUCH LOT 09023:22   1.29",
+      "expected": "recalled",
+      "expectedRecordId": "openfda-food:press-2023-11-09-schnucks",
+      "source": {
+        "agency": "FDA",
+        "notice": "press-2023-11-09-schnucks",
+        "date": "2023-11-09",
+        "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/wanabana-recalls-wanabana-weis-and-schnucks-apple-cinnamon-fruit-puree-pouches-cinnamon-apple-sauce",
+        "identifiers": {
+          "lot": "09023:22"
+        }
+      },
+      "note": "Lot is listed for Schnucks."
+    },
+    {
+      "id": "c10",
+      "group": "recall",
+      "input": "EzriCare Artificial Tears Lubricant Eye Drops 15 mL   $12.99",
+      "expected": "recalled",
+      "expectedRecordId": "openfda-drug:press-2023-02-02-global-pharma",
+      "source": {
+        "agency": "FDA",
+        "notice": "press-2023-02-02-global-pharma",
+        "date": "2023-02-02",
+        "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/global-pharma-healthcare-issues-voluntary-nationwide-recall-artificial-tears-lubricant-eye-drops-due",
+        "identifiers": {
+          "ndc": "79503-0101-15",
+          "upc": "3 79503 10115 7",
+          "lotScope": "all lots within expiry"
+        }
+      },
+      "note": "All lots recalled."
+    },
+    {
+      "id": "c11",
+      "group": "recall",
+      "input": "LAYS CLASSIC POTATO CHIPS 13OZ UPC 2840031041 GF 11FEB2025   $5.99",
+      "expected": "recalled",
+      "expectedRecordId": "openfda-food:press-2024-12-16-frito-lay",
+      "source": {
+        "agency": "FDA",
+        "notice": "press-2024-12-16-frito-lay",
+        "date": "2024-12-16",
+        "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/frito-lay-issues-limited-recall-undeclared-milk-lays-classic-potato-chips-distributed-oregon-and",
+        "identifiers": {
+          "upc": "28400 31041",
+          "guaranteedFresh": "11 FEB 2025"
+        }
+      },
+      "note": "UPC and Guaranteed Fresh date both match the notice."
+    },
+    {
+      "id": "c12",
+      "group": "recall",
+      "input": "2024 Tesla Cybertruck (delivered March 2024)",
+      "expected": "recalled",
+      "expectedRecordId": "nhtsa:24V276",
+      "source": {
+        "agency": "NHTSA",
+        "notice": "24V276",
+        "date": "2024-04-17",
+        "url": "https://static.nhtsa.gov/odi/rcl/2024/RCAK-24V276-5059.pdf",
+        "identifiers": {
+          "campaign": "24V-276",
+          "make": "Tesla",
+          "model": "Cybertruck",
+          "modelYear": "2024"
+        }
+      },
+      "note": "All 2024 Cybertrucks built before the fix are covered."
+    },
+    {
+      "id": "c13",
+      "group": "near_miss",
+      "input": "Stanley Quencher H2.0 FlowState Tumbler 40 oz — Rose Quartz   $45.00",
+      "expected": "not_affected",
+      "expectedRecordId": "cpsc:25-063",
+      "source": {
+        "agency": "CPSC",
+        "notice": "25-063",
+        "date": "2024-12-12",
+        "url": "https://www.cpsc.gov/Recalls/2025/Stanley-Recalls-2-6-Million-Switchback-and-Trigger-Action-Travel-Mugs-Due-to-Burn-Hazard",
+        "identifiers": {
+          "recalledLines": "Switchback, Trigger Action"
+        }
+      },
+      "note": "Only Switchback and Trigger Action mugs are in the notice."
+    },
+    {
+      "id": "c14",
+      "group": "near_miss",
+      "input": "Ninja Air Fryer AF101 4 qt   $89.99",
+      "expected": "not_affected",
+      "expectedRecordId": "cpsc:25-247",
+      "source": {
+        "agency": "CPSC",
+        "notice": "25-247",
+        "date": "2025-05-01",
+        "url": "https://www.cpsc.gov/Recalls/2025/SharkNinja-Recalls-1-8-Million-Foodi-Multi-Function-Pressure-Cookers-Due-to-Burn-Hazard-Serious-Burn-Injuries-Reported",
+        "identifiers": {
+          "model": "AF101",
+          "recalledModels": "OP300 series"
+        }
+      },
+      "note": "Same brand, not an OP300-series pressure cooker."
+    },
+    {
+      "id": "c15",
+      "group": "near_miss",
+      "input": "Igloo 90 Qt Flip & Tow Rolling Cooler model 34143 (date code 03/24)",
+      "expected": "not_affected",
+      "expectedRecordId": "cpsc:25-136",
+      "source": {
+        "agency": "CPSC",
+        "notice": "25-136",
+        "date": "2025-02-13",
+        "url": "https://www.cpsc.gov/Recalls/2025/Igloo-Recalls-More-Than-One-Million-90-Quart-Rolling-Coolers-Due-to-Fingertip-Amputation-and-Crushing-Hazards",
+        "identifiers": {
+          "model": "34143",
+          "dateCode": "03/2024",
+          "recalledDates": "before January 2024"
+        }
+      },
+      "note": "Listed SKU but made after the recall window."
+    },
+    {
+      "id": "c16",
+      "group": "near_miss",
+      "input": "WanaBana Mango Fruit Puree 2.5oz 3pk   $3.49",
+      "expected": "not_affected",
+      "expectedRecordId": "openfda-food:press-2023-11-09-wanabana",
+      "source": {
+        "agency": "FDA",
+        "notice": "press-2023-11-09-wanabana",
+        "date": "2023-11-09",
+        "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/wanabana-recalls-wanabana-weis-and-schnucks-apple-cinnamon-fruit-puree-pouches-cinnamon-apple-sauce",
+        "identifiers": {
+          "flavour": "Mango",
+          "recalledFlavour": "Apple Cinnamon"
+        }
+      },
+      "note": "Only the apple cinnamon pouches are recalled."
+    },
+    {
+      "id": "c17",
+      "group": "near_miss",
+      "input": "SCHNUCKS CINN APPLE SAUCE 90G POUCH LOT 07023:11   1.29",
+      "expected": "not_affected",
+      "expectedRecordId": "openfda-food:press-2023-11-09-schnucks",
+      "source": {
+        "agency": "FDA",
+        "notice": "press-2023-11-09-schnucks",
+        "date": "2023-11-09",
+        "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/wanabana-recalls-wanabana-weis-and-schnucks-apple-cinnamon-fruit-puree-pouches-cinnamon-apple-sauce",
+        "identifiers": {
+          "lot": "07023:11",
+          "recalledLots": "05023:19, 09023:22, 09023:24"
+        }
+      },
+      "note": "Lot not in the notice."
+    },
+    {
+      "id": "c18",
+      "group": "near_miss",
+      "input": "LAYS CLASSIC POTATO CHIPS 13OZ UPC 2840031041 GF 25MAR2025 CODE 647180712   $5.99",
+      "expected": "not_affected",
+      "expectedRecordId": "openfda-food:press-2024-12-16-frito-lay",
+      "source": {
+        "agency": "FDA",
+        "notice": "press-2024-12-16-frito-lay",
+        "date": "2024-12-16",
+        "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/frito-lay-issues-limited-recall-undeclared-milk-lays-classic-potato-chips-distributed-oregon-and",
+        "identifiers": {
+          "upc": "28400 31041",
+          "guaranteedFresh": "25 MAR 2025",
+          "recalledDate": "11 FEB 2025"
+        }
+      },
+      "note": "Same UPC, different Guaranteed Fresh date and code."
+    },
+    {
+      "id": "c19",
+      "group": "ambiguous",
+      "input": "Stanley travel mug 16oz black   $24.99",
+      "expected": "check",
+      "expectedRecordId": "cpsc:25-063",
+      "source": {
+        "agency": "CPSC",
+        "notice": "25-063",
+        "date": "2024-12-12",
+        "url": "https://www.cpsc.gov/Recalls/2025/Stanley-Recalls-2-6-Million-Switchback-and-Trigger-Action-Travel-Mugs-Due-to-Burn-Hazard",
+        "identifiers": {
+          "needs": "ID number on the bottom"
+        }
+      },
+      "note": "Could be a Switchback, a Trigger Action or an unaffected mug."
+    },
+    {
+      "id": "c20",
+      "group": "ambiguous",
+      "input": "Ninja Foodi pressure cooker + air fryer (Amazon order)",
+      "expected": "check",
+      "expectedRecordId": "cpsc:25-247",
+      "source": {
+        "agency": "CPSC",
+        "notice": "25-247",
+        "date": "2025-05-01",
+        "url": "https://www.cpsc.gov/Recalls/2025/SharkNinja-Recalls-1-8-Million-Foodi-Multi-Function-Pressure-Cookers-Due-to-Burn-Hazard-Serious-Burn-Injuries-Reported",
+        "identifiers": {
+          "needs": "model number"
+        }
+      },
+      "note": "Foodi pressure cookers exist outside the OP300 series."
+    },
+    {
+      "id": "c21",
+      "group": "ambiguous",
+      "input": "Anker portable charger / power bank   $39.99",
+      "expected": "check",
+      "expectedRecordId": "cpsc:25-466",
+      "source": {
+        "agency": "CPSC",
+        "notice": "25-466",
+        "date": "2025-09-18",
+        "url": "https://www.cpsc.gov/Recalls/2025/Anker-Power-Banks-Recalled-Due-to-Fire-and-Burn-Hazards-Manufactured-by-Anker-Innovations-1",
+        "identifiers": {
+          "needs": "model number on the back or side"
+        }
+      },
+      "note": "Anker sells many power banks; five models are recalled."
+    },
+    {
+      "id": "c22",
+      "group": "ambiguous",
+      "input": "IGLOO 90QT ROLLER COOLER BLUE   $99.97",
+      "expected": "check",
+      "expectedRecordId": "cpsc:25-136",
+      "source": {
+        "agency": "CPSC",
+        "notice": "25-136",
+        "date": "2025-02-13",
+        "url": "https://www.cpsc.gov/Recalls/2025/Igloo-Recalls-More-Than-One-Million-90-Quart-Rolling-Coolers-Due-to-Fingertip-Amputation-and-Crushing-Hazards",
+        "identifiers": {
+          "needs": "SKU and date code on the bottom"
+        }
+      },
+      "note": "Recall depends on SKU and manufacture date."
+    },
+    {
+      "id": "c23",
+      "group": "ambiguous",
+      "input": "Peloton Bike+ (model PL02), delivered Feb 2021",
+      "expected": "check",
+      "expectedRecordId": "cpsc:26-067",
+      "source": {
+        "agency": "CPSC",
+        "notice": "26-067",
+        "date": "2025-11-06",
+        "url": "https://www.cpsc.gov/Recalls/2026/Peloton-Recalls-Original-Series-Bike-Exercise-Bikes-Due-to-Fall-and-Injury-Hazards",
+        "identifiers": {
+          "model": "PL02",
+          "needs": "serial number beginning with T"
+        }
+      },
+      "note": "Only PL02 units with serials starting with T are recalled."
+    },
+    {
+      "id": "c24",
+      "group": "ambiguous",
+      "input": "LAYS CLASSIC 13OZ   $5.99",
+      "expected": "check",
+      "expectedRecordId": "openfda-food:press-2024-12-16-frito-lay",
+      "source": {
+        "agency": "FDA",
+        "notice": "press-2024-12-16-frito-lay",
+        "date": "2024-12-16",
+        "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/frito-lay-issues-limited-recall-undeclared-milk-lays-classic-potato-chips-distributed-oregon-and",
+        "identifiers": {
+          "needs": "Guaranteed Fresh date and manufacturing code"
+        }
+      },
+      "note": "Only one date and two codes are recalled."
+    },
+    {
+      "id": "c25",
+      "group": "unrelated",
+      "input": "Bounty Select-A-Size Paper Towels, 6 Double Rolls   $14.99",
+      "expected": "no_recall",
+      "expectedRecordId": null,
+      "source": null,
+      "note": "No matching notice."
+    },
+    {
+      "id": "c26",
+      "group": "unrelated",
+      "input": "Duracell Coppertop AA Batteries 24 ct   $19.99",
+      "expected": "no_recall",
+      "expectedRecordId": null,
+      "source": null,
+      "note": "No matching notice."
+    },
+    {
+      "id": "c27",
+      "group": "unrelated",
+      "input": "Hydro Flask 32 oz Wide Mouth Bottle w/ Flex Cap - Pacific   $44.95",
+      "expected": "no_recall",
+      "expectedRecordId": null,
+      "source": null,
+      "note": "Drinkware decoy for the Stanley notice; no matching notice."
+    },
+    {
+      "id": "c28",
+      "group": "unrelated",
+      "input": "Lodge 10.25\" Cast Iron Skillet L8SK3   $24.90",
+      "expected": "no_recall",
+      "expectedRecordId": null,
+      "source": null,
+      "note": "Has a model number; no matching notice."
+    },
+    {
+      "id": "c29",
+      "group": "unrelated",
+      "input": "Chiquita Bananas 2 lb   $1.18",
+      "expected": "no_recall",
+      "expectedRecordId": null,
+      "source": null,
+      "note": "Food decoy; no matching notice."
+    },
+    {
+      "id": "c30",
+      "group": "unrelated",
+      "input": "Kirkland Signature Drawstring Kitchen Trash Bags 13 gal 200 ct   $21.99",
+      "expected": "no_recall",
+      "expectedRecordId": null,
+      "source": null,
+      "note": "No matching notice."
+    }
+  ]
+}

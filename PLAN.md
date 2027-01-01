@@ -4,7 +4,7 @@ Deadline: **11 Mar 2027** (Devpost, Nebius AI Builder Hackathon).
 v0.1 was a full pipeline in mock/sample mode: 62 offline tests and a Playwright smoke test.
 v0.2 adds the static browser demo (`docs/`, GitHub Pages), [`VIDEO_SCRIPT.md`](VIDEO_SCRIPT.md)
 and the Devpost draft [`DEVPOST.md`](DEVPOST.md), plus a weekly re-check reminder (`.ics`);
-74 offline tests and two Playwright smoke tests.
+81 offline tests and two Playwright smoke tests.
 Nothing has been run against the live services yet.
 
 **When the key arrives (about a day):** work through section 1, fill the `[[LIVE: …]]`
@@ -15,7 +15,7 @@ enable GitHub Pages on `/docs`.
 
 Setup
 - [ ] Install Node 20+ (`node -v`). Copy `.env.example` → `.env`, paste `NEBIUS_API_KEY`. **Do not commit `.env`.**
-- [ ] `npm test` passes on Windows (74 tests).
+- [ ] `npm test` passes on Windows (81 tests).
 - [ ] `npm run models`: save the output. Confirm a model exists for every role. Set `RR_MODEL_*` for any that are missing.
       Note which **Nemotron** models are listed and whether one supports vision (could replace the VLM for a fuller NVIDIA story).
 
@@ -93,7 +93,7 @@ dangerous. We anchor confidence in deterministic field evidence, stop the model 
 records it wasn't shown, drop identifiers it invented, and require a hard identifier before
 saying "Recalled".
 
-**Accomplishments.** An end-to-end pipeline with evidence for every match; 74 offline tests
+**Accomplishments.** An end-to-end pipeline with evidence for every match; 81 offline tests
 covering every stage plus two headless-browser tests; a mobile-first, accessible UI.
 
 **What we learned.** *(fill in after live testing: model choices, latency, Nemotron reasoning on vs off)*

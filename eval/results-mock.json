@@ -1,0 +1,987 @@
+{
+  "mode": "mock",
+  "mock": true,
+  "notice": "MOCK run: deterministic rule-based stand-ins for the Nebius models. These numbers describe the offline fallback, not Nebius Token Factory.",
+  "thinking": "off",
+  "models": {
+    "vision": "Qwen/Qwen2.5-VL-72B-Instruct",
+    "extract": "meta-llama/Llama-3.3-70B-Instruct",
+    "embed": "Qwen/Qwen3-Embedding-8B",
+    "rerank": "nvidia/Llama-3_3-Nemotron-Super-49B-v1_5"
+  },
+  "recordsFile": "eval/recalls.json",
+  "casesFile": "eval/cases.json",
+  "summary": {
+    "cases": 30,
+    "correct": 16,
+    "accuracy": 0.533,
+    "falseRecalled": 3,
+    "falseRecalledRate": 0.167,
+    "falseRecalledIds": [
+      "c15",
+      "c18",
+      "c23"
+    ],
+    "trueRecalls": 12,
+    "missedRecalls": 1,
+    "missedRecallIds": [
+      "c09"
+    ],
+    "recallsCaught": 6,
+    "recallsSentToCheck": 5,
+    "wrongRecordIds": [],
+    "errors": [],
+    "byGroup": {
+      "recall": {
+        "n": 12,
+        "correct": 6,
+        "accuracy": 0.5
+      },
+      "near_miss": {
+        "n": 6,
+        "correct": 1,
+        "accuracy": 0.167
+      },
+      "ambiguous": {
+        "n": 6,
+        "correct": 3,
+        "accuracy": 0.5
+      },
+      "unrelated": {
+        "n": 6,
+        "correct": 6,
+        "accuracy": 1
+      }
+    },
+    "confusion": {
+      "recalled": {
+        "recalled": 6,
+        "check": 5,
+        "not_affected": 1,
+        "no_recall": 0
+      },
+      "check": {
+        "recalled": 1,
+        "check": 3,
+        "not_affected": 0,
+        "no_recall": 2
+      },
+      "not_affected": {
+        "recalled": 2,
+        "check": 1,
+        "not_affected": 1,
+        "no_recall": 2
+      },
+      "no_recall": {
+        "recalled": 0,
+        "check": 0,
+        "not_affected": 0,
+        "no_recall": 6
+      }
+    },
+    "meanLatencyMs": {
+      "vision": null,
+      "extract": 0.3,
+      "retrieve": 0.1,
+      "rerank": 0.2,
+      "total": 0.9
+    }
+  },
+  "cases": [
+    {
+      "id": "c01",
+      "group": "recall",
+      "input": "Anker Power Bank, Model A1257, Black — Qty: 1 — $29.99",
+      "expected": "recalled",
+      "predicted": "recalled",
+      "expectedRecordId": "cpsc:25-466",
+      "matchedRecordId": "cpsc:25-466",
+      "latency": {
+        "extract": 4,
+        "retrieve": 0,
+        "rerank": 1
+      },
+      "totalMs": 8,
+      "extracted": [
+        {
+          "name": "Anker Power Bank, , Black — Qty: 1",
+          "brand": "Anker",
+          "model": "A1257",
+          "size": null,
+          "upc": null,
+          "lot": null,
+          "date": null,
+          "category": "appliance",
+          "quantity": 1,
+          "status": "recalled",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "c02",
+      "group": "recall",
+      "input": "NINJA FOODI PRESSURE COOKER OP302 ........ 199.99",
+      "expected": "recalled",
+      "predicted": "check",
+      "expectedRecordId": "cpsc:25-247",
+      "matchedRecordId": "cpsc:25-247",
+      "latency": {
+        "extract": 2,
+        "retrieve": 0,
+        "rerank": 0
+      },
+      "totalMs": 3,
+      "extracted": [
+        {
+          "name": "Ninja Foodi Pressure Cooker Op302 ........",
+          "brand": "Ninja",
+          "model": null,
+          "size": null,
+          "upc": null,
+          "lot": null,
+          "date": null,
+          "category": "appliance",
+          "quantity": 1,
+          "status": "possible",
+          "confidence": 0.41
+        }
+      ]
+    },
+    {
+      "id": "c03",
+      "group": "recall",
+      "input": "Stanley Switchback Travel Mug 16 oz, Black (Item # 20-01436)   $30.00",
+      "expected": "recalled",
+      "predicted": "check",
+      "expectedRecordId": "cpsc:25-063",
+      "matchedRecordId": "cpsc:25-063",
+      "latency": {
+        "extract": 0,
+        "retrieve": 0,
+        "rerank": 0
+      },
+      "totalMs": 1,
+      "extracted": [
+        {
+          "name": "Stanley Switchback Travel Mug 16 oz, Black (Item # 20-01436)",
+          "brand": "Stanley",
+          "model": null,
+          "size": "16 oz",
+          "upc": null,
+          "lot": null,
+          "date": null,
+          "category": "food",
+          "quantity": 1,
+          "status": "possible",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "c04",
+      "group": "recall",
+      "input": "Igloo 90 Qt Flip & Tow Rolling Cooler model 34143 (date code 06/21)  $109.99",
+      "expected": "recalled",
+      "predicted": "recalled",
+      "expectedRecordId": "cpsc:25-136",
+      "matchedRecordId": "cpsc:25-136",
+      "latency": {
+        "extract": 0,
+        "retrieve": 0,
+        "rerank": 1
+      },
+      "totalMs": 1,
+      "extracted": [
+        {
+          "name": "Igloo 90 Qt Flip & Tow Rolling Cooler (date code 06/21)",
+          "brand": "Igloo",
+          "model": "34143",
+          "size": null,
+          "upc": null,
+          "lot": null,
+          "date": null,
+          "category": "other",
+          "quantity": 1,
+          "status": "recalled",
+          "confidence": 0.83
+        }
+      ]
+    },
+    {
+      "id": "c05",
+      "group": "recall",
+      "input": "Cuisinart Compact Blender & Juice Extractor CBJ-450 - delivered Dec 2021",
+      "expected": "recalled",
+      "predicted": "recalled",
+      "expectedRecordId": "cpsc:23-056",
+      "matchedRecordId": "cpsc:23-056",
+      "latency": {
+        "extract": 0,
+        "retrieve": 0,
+        "rerank": 0
+      },
+      "totalMs": 0,
+      "extracted": [
+        {
+          "name": "Cuisinart Compact Blender & Juice Extractor - delivered Dec 2021",
+          "brand": "Cuisinart",
+          "model": "CBJ-450",
+          "size": null,
+          "upc": null,
+          "lot": null,
+          "date": null,
+          "category": "food",
+          "quantity": 1,
+          "status": "recalled",
+          "confidence": 0.86
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "group": "recall",
+      "input": "Peloton Bike (PL01) — order delivered 2019",
+      "expected": "recalled",
+      "predicted": "check",
+      "expectedRecordId": "cpsc:23-201",
+      "matchedRecordId": "cpsc:23-201",
+      "latency": {
+        "extract": 2,
+        "retrieve": 0,
+        "rerank": 0
+      },
+      "totalMs": 3,
+      "extracted": [
+        {
+          "name": "Peloton Bike (PL01) — order delivered 2019",
+          "brand": "Peloton",
+          "model": null,
+          "size": null,
+          "upc": null,
+          "lot": null,
+          "date": null,
+          "category": "other",
+          "quantity": 1,
+          "status": "possible",
+          "confidence": 0.47
+        }
+      ]
+    },
+    {
+      "id": "c07",
+      "group": "recall",
+      "input": "Fisher-Price Snuga Swing GKH44 grey   $159.99",
+      "expected": "recalled",
+      "predicted": "check",
+      "expectedRecordId": "cpsc:25-009",
+      "matchedRecordId": "cpsc:25-009",
+      "latency": {
+        "extract": 1,
+        "retrieve": 0,
+        "rerank": 0
+      },
+      "totalMs": 1,
+      "extracted": [
+        {
+          "name": "Fisher-Price Snuga Swing GKH44 grey",
+          "brand": "Fisher-price",
+          "model": null,
+          "size": null,
+          "upc": null,
+          "lot": null,
+          "date": null,
+          "category": "other",
+          "quantity": 1,
+          "status": "possible",
+          "confidence": 0.47
+        }
+      ]
+    },
+    {
+      "id": "c08",
+      "group": "recall",
+      "input": "WanaBana Apple Cinnamon Fruit Puree 2.5oz 3pk  lot 01023:17   $3.49",
+      "expected": "recalled",
+      "predicted": "recalled",
+      "expectedRecordId": "openfda-food:press-2023-11-09-wanabana",
+      "matchedRecordId": "openfda-food:press-2023-11-09-wanabana",
+      "latency": {
+        "extract": 0,
+        "retrieve": 0,
+        "rerank": 0
+      },
+      "totalMs": 1,
+      "extracted": [
+        {
+          "name": "WanaBana Apple Cinnamon Fruit Puree 2.5oz 3pk :17",
+          "brand": "Wanabana",
+          "model": null,
+          "size": "2.5 oz",
+          "upc": null,
+          "lot": "01023",
+          "date": null,
+          "category": "other",
+          "quantity": 1,
+          "status": "recalled",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "c09",
+      "group": "recall",
+      "input": "SCHNUCKS CINN APPLE SAUCE 90G POUCH LOT 09023:22   1.29",
+      "expected": "recalled",
+      "predicted": "not_affected",
+      "expectedRecordId": "openfda-food:press-2023-11-09-schnucks",
+      "matchedRecordId": "openfda-food:press-2023-11-09-schnucks",
+      "latency": {
+        "extract": 0,
+        "retrieve": 0,
+        "rerank": 0
+      },
+      "totalMs": 1,
+      "extracted": [
+        {
+          "name": "Schnucks Cinn Apple Sauce 90g Pouch :22",
+          "brand": "Schnucks",
+          "model": null,
+          "size": "90 g",
+          "upc": null,
+          "lot": "09023",
+          "date": null,
+          "category": "food",
+          "quantity": 1,
+          "status": "not_affected",
+          "confidence": 0.07
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "group": "recall",
+      "input": "EzriCare Artificial Tears Lubricant Eye Drops 15 mL   $12.99",
+      "expected": "recalled",
+      "predicted": "recalled",
+      "expectedRecordId": "openfda-drug:press-2023-02-02-global-pharma",
+      "matchedRecordId": "openfda-drug:press-2023-02-02-global-pharma",
+      "latency": {
+        "extract": 0,
+        "retrieve": 0,
+        "rerank": 1
+      },
+      "totalMs": 1,
+      "extracted": [
+        {
+          "name": "EzriCare Artificial Tears Lubricant Eye Drops 15 mL",
+          "brand": "Ezricare",
+          "model": null,
+          "size": "15 ml",
+          "upc": null,
+          "lot": null,
+          "date": null,
+          "category": "drug",
+          "quantity": 1,
+          "status": "recalled",
+          "confidence": 0.83
+        }
+      ]
+    },
+    {
+      "id": "c11",
+      "group": "recall",
+      "input": "LAYS CLASSIC POTATO CHIPS 13OZ UPC 2840031041 GF 11FEB2025   $5.99",
+      "expected": "recalled",
+      "predicted": "recalled",
+      "expectedRecordId": "openfda-food:press-2024-12-16-frito-lay",
+      "matchedRecordId": "openfda-food:press-2024-12-16-frito-lay",
+      "latency": {
+        "extract": 0,
+        "retrieve": 0,
+        "rerank": 0
+      },
+      "totalMs": 0,
+      "extracted": [
+        {
+          "name": "Lays Classic Potato Chips 13oz Gf 11feb2025",
+          "brand": "Lays",
+          "model": null,
+          "size": "13 oz",
+          "upc": "2840031041",
+          "lot": null,
+          "date": null,
+          "category": "other",
+          "quantity": 1,
+          "status": "recalled",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "c12",
+      "group": "recall",
+      "input": "2024 Tesla Cybertruck (delivered March 2024)",
+      "expected": "recalled",
+      "predicted": "check",
+      "expectedRecordId": "nhtsa:24V276",
+      "matchedRecordId": "nhtsa:24V276",
+      "latency": {
+        "extract": 0,
+        "retrieve": 0,
+        "rerank": 0
+      },
+      "totalMs": 1,
+      "extracted": [
+        {
+          "name": "2024 Tesla Cybertruck (delivered March 2024)",
+          "brand": "2024",
+          "model": null,
+          "size": null,
+          "upc": null,
+          "lot": null,
+          "date": null,
+          "category": "other",
+          "quantity": 1,
+          "status": "possible",
+          "confidence": 0.47
+        }
+      ]
+    },
+    {
+      "id": "c13",
+      "group": "near_miss",
+      "input": "Stanley Quencher H2.0 FlowState Tumbler 40 oz — Rose Quartz   $45.00",
+      "expected": "not_affected",
+      "predicted": "no_recall",
+      "expectedRecordId": "cpsc:25-063",
+      "matchedRecordId": null,
+      "latency": {
+        "extract": 0,
+        "retrieve": 0,
+        "rerank": 0
+      },
+      "totalMs": 0,
+      "extracted": [
+        {
+          "name": "Stanley Quencher H2.0 FlowState Tumbler 40 oz — Rose Quartz",
+          "brand": "Stanley",
+          "model": null,
+          "size": "40 oz",
+          "upc": null,
+          "lot": null,
+          "date": null,
+          "category": "food",
+          "quantity": 1,
+          "status": "clear",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "c14",
+      "group": "near_miss",
+      "input": "Ninja Air Fryer AF101 4 qt   $89.99",
+      "expected": "not_affected",
+      "predicted": "no_recall",
+      "expectedRecordId": "cpsc:25-247",
+      "matchedRecordId": null,
+      "latency": {
+        "extract": 0,
+        "retrieve": 0,
+        "rerank": 0
+      },
+      "totalMs": 1,
+      "extracted": [
+        {
+          "name": "Ninja Air Fryer AF101 4 qt",
+          "brand": "Ninja",
+          "model": null,
+          "size": null,
+          "upc": null,
+          "lot": null,
+          "date": null,
+          "category": "appliance",
+          "quantity": 1,
+          "status": "clear",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "c15",
+      "group": "near_miss",
+      "input": "Igloo 90 Qt Flip & Tow Rolling Cooler model 34143 (date code 03/24)",
+      "expected": "not_affected",
+      "predicted": "recalled",
+      "expectedRecordId": "cpsc:25-136",
+      "matchedRecordId": "cpsc:25-136",
+      "latency": {
+        "extract": 0,
+        "retrieve": 0,
+        "rerank": 0
+      },
+      "totalMs": 1,
+      "extracted": [
+        {
+          "name": "Igloo 90 Qt Flip & Tow Rolling Cooler (date code 03/24)",
+          "brand": "Igloo",
+          "model": "34143",
+          "size": null,
+          "upc": null,
+          "lot": null,
+          "date": null,
+          "category": "other",
+          "quantity": 1,
+          "status": "recalled",
+          "confidence": 0.83
+        }
+      ]
+    },
+    {
+      "id": "c16",
+      "group": "near_miss",
+      "input": "WanaBana Mango Fruit Puree 2.5oz 3pk   $3.49",
+      "expected": "not_affected",
+      "predicted": "check",
+      "expectedRecordId": "openfda-food:press-2023-11-09-wanabana",
+      "matchedRecordId": "openfda-food:press-2023-11-09-wanabana",
+      "latency": {
+        "extract": 0,
+        "retrieve": 0,
+        "rerank": 0
+      },
+      "totalMs": 0,
+      "extracted": [
+        {
+          "name": "WanaBana Mango Fruit Puree 2.5oz 3pk",
+          "brand": "Wanabana",
+          "model": null,
+          "size": "2.5 oz",
+          "upc": null,
+          "lot": null,
+          "date": null,
+          "category": "other",
+          "quantity": 1,
+          "status": "possible",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "c17",
+      "group": "near_miss",
+      "input": "SCHNUCKS CINN APPLE SAUCE 90G POUCH LOT 07023:11   1.29",
+      "expected": "not_affected",
+      "predicted": "not_affected",
+      "expectedRecordId": "openfda-food:press-2023-11-09-schnucks",
+      "matchedRecordId": "openfda-food:press-2023-11-09-schnucks",
+      "latency": {
+        "extract": 0,
+        "retrieve": 0,
+        "rerank": 1
+      },
+      "totalMs": 1,
+      "extracted": [
+        {
+          "name": "Schnucks Cinn Apple Sauce 90g Pouch :11",
+          "brand": "Schnucks",
+          "model": null,
+          "size": "90 g",
+          "upc": null,
+          "lot": "07023",
+          "date": null,
+          "category": "food",
+          "quantity": 1,
+          "status": "not_affected",
+          "confidence": 0.07
+        }
+      ]
+    },
+    {
+      "id": "c18",
+      "group": "near_miss",
+      "input": "LAYS CLASSIC POTATO CHIPS 13OZ UPC 2840031041 GF 25MAR2025 CODE 647180712   $5.99",
+      "expected": "not_affected",
+      "predicted": "recalled",
+      "expectedRecordId": "openfda-food:press-2024-12-16-frito-lay",
+      "matchedRecordId": "openfda-food:press-2024-12-16-frito-lay",
+      "latency": {
+        "extract": 0,
+        "retrieve": 0,
+        "rerank": 0
+      },
+      "totalMs": 0,
+      "extracted": [
+        {
+          "name": "Lays Classic Potato Chips 13oz Gf 25mar2025 Code 647180712",
+          "brand": "Lays",
+          "model": null,
+          "size": "13 oz",
+          "upc": "2840031041",
+          "lot": null,
+          "date": null,
+          "category": "other",
+          "quantity": 1,
+          "status": "recalled",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "c19",
+      "group": "ambiguous",
+      "input": "Stanley travel mug 16oz black   $24.99",
+      "expected": "check",
+      "predicted": "check",
+      "expectedRecordId": "cpsc:25-063",
+      "matchedRecordId": "cpsc:25-063",
+      "latency": {
+        "extract": 0,
+        "retrieve": 0,
+        "rerank": 0
+      },
+      "totalMs": 0,
+      "extracted": [
+        {
+          "name": "Stanley travel mug 16oz black",
+          "brand": "Stanley",
+          "model": null,
+          "size": "16 oz",
+          "upc": null,
+          "lot": null,
+          "date": null,
+          "category": "other",
+          "quantity": 1,
+          "status": "possible",
+          "confidence": 0.41
+        }
+      ]
+    },
+    {
+      "id": "c20",
+      "group": "ambiguous",
+      "input": "Ninja Foodi pressure cooker + air fryer (Amazon order)",
+      "expected": "check",
+      "predicted": "no_recall",
+      "expectedRecordId": "cpsc:25-247",
+      "matchedRecordId": null,
+      "latency": {
+        "extract": 0,
+        "retrieve": 0,
+        "rerank": 0
+      },
+      "totalMs": 1,
+      "extracted": [
+        {
+          "name": "Ninja Foodi pressure cooker + air fryer (Amazon order)",
+          "brand": "Ninja",
+          "model": null,
+          "size": null,
+          "upc": null,
+          "lot": null,
+          "date": null,
+          "category": "appliance",
+          "quantity": 1,
+          "status": "clear",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "c21",
+      "group": "ambiguous",
+      "input": "Anker portable charger / power bank   $39.99",
+      "expected": "check",
+      "predicted": "check",
+      "expectedRecordId": "cpsc:25-466",
+      "matchedRecordId": "cpsc:25-466",
+      "latency": {
+        "extract": 0,
+        "retrieve": 0,
+        "rerank": 0
+      },
+      "totalMs": 0,
+      "extracted": [
+        {
+          "name": "Anker portable charger / power bank",
+          "brand": "Anker",
+          "model": null,
+          "size": null,
+          "upc": null,
+          "lot": null,
+          "date": null,
+          "category": "appliance",
+          "quantity": 1,
+          "status": "possible",
+          "confidence": 0.47
+        }
+      ]
+    },
+    {
+      "id": "c22",
+      "group": "ambiguous",
+      "input": "IGLOO 90QT ROLLER COOLER BLUE   $99.97",
+      "expected": "check",
+      "predicted": "no_recall",
+      "expectedRecordId": "cpsc:25-136",
+      "matchedRecordId": null,
+      "latency": {
+        "extract": 0,
+        "retrieve": 0,
+        "rerank": 0
+      },
+      "totalMs": 0,
+      "extracted": [
+        {
+          "name": "Igloo 90qt Roller Cooler Blue",
+          "brand": "Igloo",
+          "model": null,
+          "size": null,
+          "upc": null,
+          "lot": null,
+          "date": null,
+          "category": "other",
+          "quantity": 1,
+          "status": "clear",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "c23",
+      "group": "ambiguous",
+      "input": "Peloton Bike+ (model PL02), delivered Feb 2021",
+      "expected": "check",
+      "predicted": "recalled",
+      "expectedRecordId": "cpsc:26-067",
+      "matchedRecordId": "cpsc:26-067",
+      "latency": {
+        "extract": 0,
+        "retrieve": 1,
+        "rerank": 0
+      },
+      "totalMs": 1,
+      "extracted": [
+        {
+          "name": "Peloton Bike+ ( ), delivered Feb 2021",
+          "brand": "Peloton",
+          "model": "PL02",
+          "size": null,
+          "upc": null,
+          "lot": null,
+          "date": null,
+          "category": "other",
+          "quantity": 1,
+          "status": "recalled",
+          "confidence": 0.76
+        }
+      ]
+    },
+    {
+      "id": "c24",
+      "group": "ambiguous",
+      "input": "LAYS CLASSIC 13OZ   $5.99",
+      "expected": "check",
+      "predicted": "check",
+      "expectedRecordId": "openfda-food:press-2024-12-16-frito-lay",
+      "matchedRecordId": "openfda-food:press-2024-12-16-frito-lay",
+      "latency": {
+        "extract": 0,
+        "retrieve": 0,
+        "rerank": 0
+      },
+      "totalMs": 0,
+      "extracted": [
+        {
+          "name": "Lays Classic 13oz",
+          "brand": "Lays",
+          "model": null,
+          "size": "13 oz",
+          "upc": null,
+          "lot": null,
+          "date": null,
+          "category": "other",
+          "quantity": 1,
+          "status": "possible",
+          "confidence": 0.41
+        }
+      ]
+    },
+    {
+      "id": "c25",
+      "group": "unrelated",
+      "input": "Bounty Select-A-Size Paper Towels, 6 Double Rolls   $14.99",
+      "expected": "no_recall",
+      "predicted": "no_recall",
+      "expectedRecordId": null,
+      "matchedRecordId": null,
+      "latency": {
+        "extract": 0,
+        "retrieve": 0
+      },
+      "totalMs": 0,
+      "extracted": [
+        {
+          "name": "Bounty Select-A-Size Paper Towels, 6 Double Rolls",
+          "brand": "Bounty",
+          "model": null,
+          "size": null,
+          "upc": null,
+          "lot": null,
+          "date": null,
+          "category": "other",
+          "quantity": 1,
+          "status": "clear",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "c26",
+      "group": "unrelated",
+      "input": "Duracell Coppertop AA Batteries 24 ct   $19.99",
+      "expected": "no_recall",
+      "predicted": "no_recall",
+      "expectedRecordId": null,
+      "matchedRecordId": null,
+      "latency": {
+        "extract": 0,
+        "retrieve": 0
+      },
+      "totalMs": 1,
+      "extracted": [
+        {
+          "name": "Duracell Coppertop AA Batteries 24 ct",
+          "brand": "Duracell",
+          "model": null,
+          "size": "24 ct",
+          "upc": null,
+          "lot": null,
+          "date": null,
+          "category": "other",
+          "quantity": 1,
+          "status": "clear",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "c27",
+      "group": "unrelated",
+      "input": "Hydro Flask 32 oz Wide Mouth Bottle w/ Flex Cap - Pacific   $44.95",
+      "expected": "no_recall",
+      "predicted": "no_recall",
+      "expectedRecordId": null,
+      "matchedRecordId": null,
+      "latency": {
+        "extract": 0,
+        "retrieve": 0,
+        "rerank": 0
+      },
+      "totalMs": 0,
+      "extracted": [
+        {
+          "name": "Hydro Flask 32 oz Wide Mouth Bottle w/ Flex Cap - Pacific",
+          "brand": "Hydro",
+          "model": null,
+          "size": "32 oz",
+          "upc": null,
+          "lot": null,
+          "date": null,
+          "category": "food",
+          "quantity": 1,
+          "status": "clear",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "c28",
+      "group": "unrelated",
+      "input": "Lodge 10.25\" Cast Iron Skillet L8SK3   $24.90",
+      "expected": "no_recall",
+      "predicted": "no_recall",
+      "expectedRecordId": null,
+      "matchedRecordId": null,
+      "latency": {
+        "extract": 0,
+        "retrieve": 0
+      },
+      "totalMs": 0,
+      "extracted": [
+        {
+          "name": "Lodge 10.25\" Cast Iron Skillet L8SK3",
+          "brand": "Lodge",
+          "model": null,
+          "size": null,
+          "upc": null,
+          "lot": null,
+          "date": null,
+          "category": "appliance",
+          "quantity": 1,
+          "status": "clear",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "c29",
+      "group": "unrelated",
+      "input": "Chiquita Bananas 2 lb   $1.18",
+      "expected": "no_recall",
+      "predicted": "no_recall",
+      "expectedRecordId": null,
+      "matchedRecordId": null,
+      "latency": {
+        "extract": 0,
+        "retrieve": 0
+      },
+      "totalMs": 0,
+      "extracted": [
+        {
+          "name": "Chiquita Bananas 2 lb",
+          "brand": "Chiquita",
+          "model": null,
+          "size": "2 lb",
+          "upc": null,
+          "lot": null,
+          "date": null,
+          "category": "other",
+          "quantity": 1,
+          "status": "clear",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "id": "c30",
+      "group": "unrelated",
+      "input": "Kirkland Signature Drawstring Kitchen Trash Bags 13 gal 200 ct   $21.99",
+      "expected": "no_recall",
+      "predicted": "no_recall",
+      "expectedRecordId": null,
+      "matchedRecordId": null,
+      "latency": {
+        "extract": 0,
+        "retrieve": 1
+      },
+      "totalMs": 1,
+      "extracted": [
+        {
+          "name": "Kirkland Signature Drawstring Kitchen Trash Bags 13 gal 200 ct",
+          "brand": "Kirkland",
+          "model": null,
+          "size": "200 ct",
+          "upc": null,
+          "lot": null,
+          "date": null,
+          "category": "other",
+          "quantity": 1,
+          "status": "clear",
+          "confidence": null
+        }
+      ]
+    }
+  ]
+}

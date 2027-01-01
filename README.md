@@ -117,6 +117,7 @@ flowchart LR
 | recall data (normalisers, live fetchers) | `src/data/*` | `test/data.test.js` |
 | HTTP API | `src/server.js` | `test/server.test.js` |
 | static browser demo | `src/demo/*`, `scripts/build-static.mjs` | `test/static-demo.test.js`, `scripts/static-smoke.mjs` |
+| accuracy eval | `src/eval/score.js`, `scripts/eval.js`, `eval/*` | `test/eval.test.js` |
 
 ## Setup and run
 
@@ -124,12 +125,13 @@ Requires **Node.js 20+**. There are **no runtime dependencies** (no `npm install
 
 ```bash
 npm start            # http://localhost:8787, demo mode if NEBIUS_API_KEY is unset
-npm test             # 74 unit/integration tests (node --test), all offline
+npm test             # 81 unit/integration tests (node --test), all offline
 npm run smoke        # headless Chromium smoke test, writes screens/01-03*.png (needs Playwright)
 npm run build:static # build the static browser demo into docs/ (GitHub Pages)
 npm run smoke:static # build + serve the static demo under /recall-radar/ and test it in Chromium
 npm run models       # list the Token Factory catalogue and show model-role resolution
 npm run fetch:live   # download real CPSC + openFDA recalls into data/cache/ (default: last 730 days)
+npm run eval         # accuracy eval: 30 labelled cases against real recall notices (see Accuracy)
 ```
 
 On Windows (PowerShell), the same commands work. To set the key for one session:
@@ -164,6 +166,45 @@ The smoke test needs Playwright: `npm i -D playwright && npx playwright install 
 
 Embeddings for live data are cached in `data/cache/embeddings.<model>.json`, so each record is
 embedded only once.
+
+## Accuracy
+
+`eval/` holds a labelled test set built from **real** recall notices on cpsc.gov, fda.gov and
+nhtsa.gov (14 notices, every case cites its URL and identifiers):
+
+- `eval/cases.json`: 30 receipt- or order-email-style lines with the expected verdict:
+  12 **recalled** (exact model, UPC or lot in the notice), 6 near-misses that should be
+  **not affected** (same brand, different model, flavour, lot or date), 6 ambiguous lines that
+  need a **check** (no model, lot or serial given), and 6 unrelated products with **no recall**.
+- `eval/recalls.json`: the same notices in the app's normalised `RecallRecord` shape, so the eval
+  runs offline and closed-world (no agency API calls). Labels are relative to these notices.
+
+```bash
+npm run eval                      # mock mode without NEBIUS_API_KEY, live mode with it
+npm run eval -- --mode live       # fail unless a key is set
+npm run eval -- --thinking on     # Nemotron re-rank with /think (same as RR_RERANK_THINKING=on)
+npm run eval -- --only c01,c15    # a subset
+```
+
+It prints accuracy (4-way), the false-"Recalled" rate (non-recalled cases shown as Recalled),
+missed recalls (recalled items shown as "not affected" or "no recall"), a confusion matrix and
+mean latency per stage, and writes `eval/results-<mode>.json` (`results-live-think-on.json` for a
+live run with `--thinking on`).
+
+**Mock-mode results (MOCK: rule-based stand-ins, not Nebius models):**
+
+| Metric | Mock |
+|---|---|
+| Accuracy | 53.3 % (16/30) |
+| False "Recalled" rate | 16.7 % (3/18): c15 Igloo made after the window, c18 Lay's with a different date, c23 Peloton Bike+ with unknown serial |
+| Missed recalls | 1/12 (c09: the mock extractor cuts lot `09023:22` at the colon) |
+| Recalls caught / sent to check | 6 / 5 (the mock extractor misses most model numbers) |
+| Unrelated products flagged | 0/6 |
+| Mean latency | < 1 ms per stage (no network) |
+
+These numbers describe the offline fallback only. **Live results with Nebius Token Factory have
+not been run yet.** The date- and serial-based cases (c15, c18, c23) need more than identifier
+matching, so they are expected to stay hard in live mode too.
 
 ## Static demo (GitHub Pages)
 

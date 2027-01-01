@@ -1,0 +1,612 @@
+{
+  "_notice": "REAL recall notices (CPSC, FDA, NHTSA), hand-normalised into the RecallRecord shape from src/data/normalize.js for the offline accuracy eval. Identifiers were copied from the linked official pages (read 2027-01-01). FDA company-announcement records are not openFDA enforcement records, so their ids use a press-release key.",
+  "records": [
+    {
+      "country": "US",
+      "upcs": [],
+      "lots": [],
+      "allLots": false,
+      "sizes": [],
+      "remedyType": "Refund",
+      "remedyIsGeneric": false,
+      "classification": null,
+      "urlIsIndex": false,
+      "sample": false,
+      "id": "cpsc:25-466",
+      "source": "cpsc",
+      "agency": "US Consumer Product Safety Commission (CPSC)",
+      "title": "Anker Power Banks Recalled Due to Fire and Burn Hazards; Manufactured by Anker Innovations",
+      "brands": [
+        "Anker",
+        "Anker Innovations"
+      ],
+      "products": [
+        {
+          "name": "Anker Power Bank",
+          "model": "A1647, A1652, A1257, A1681, A1689"
+        }
+      ],
+      "models": [
+        "A1647",
+        "A1652",
+        "A1257",
+        "A1681",
+        "A1689"
+      ],
+      "hazard": "The lithium-ion battery in the power bank can overheat, posing fire and burn hazards to consumers.",
+      "remedy": "Stop using the power bank and contact Anker for a full refund or an Anker gift card.",
+      "recallDate": "2025-09-18",
+      "url": "https://www.cpsc.gov/Recalls/2025/Anker-Power-Banks-Recalled-Due-to-Fire-and-Burn-Hazards-Manufactured-by-Anker-Innovations-1",
+      "searchText": "Anker Power Banks Recalled Due to Fire and Burn Hazards; Manufactured by Anker Innovations | Anker Anker Innovations | Anker Power Bank A1647, A1652, A1257, A1681, A1689 | A1647 A1652 A1257 A1681 A1689 | The lithium-ion battery in the power bank can overheat, posing fire and burn hazards to consumers."
+    },
+    {
+      "country": "US",
+      "upcs": [],
+      "lots": [],
+      "allLots": false,
+      "sizes": [],
+      "remedyType": "Repair",
+      "remedyIsGeneric": false,
+      "classification": null,
+      "urlIsIndex": false,
+      "sample": false,
+      "id": "cpsc:25-247",
+      "source": "cpsc",
+      "agency": "US Consumer Product Safety Commission (CPSC)",
+      "title": "SharkNinja Recalls 1.8 Million Foodi Multi-Function Pressure Cookers Due to Burn Hazard",
+      "brands": [
+        "SharkNinja",
+        "Ninja",
+        "Ninja Foodi"
+      ],
+      "products": [
+        {
+          "name": "Ninja Foodi OP300 Series Multi-Function Pressure Cooker",
+          "model": "OP300 series"
+        }
+      ],
+      "models": [
+        "OP300",
+        "OP301",
+        "OP301A",
+        "OP302",
+        "OP302BRN",
+        "OP302HCN",
+        "OP302HAQ",
+        "OP302HW",
+        "OP302HB",
+        "OP305",
+        "OP305CO",
+        "OP350CO"
+      ],
+      "hazard": "The pressure-cooking lid can be opened during use, letting hot contents escape and posing a burn hazard.",
+      "remedy": "Stop using the pressure-cooking function and contact SharkNinja for a free replacement lid. Air frying and other functions can still be used.",
+      "recallDate": "2025-05-01",
+      "url": "https://www.cpsc.gov/Recalls/2025/SharkNinja-Recalls-1-8-Million-Foodi-Multi-Function-Pressure-Cookers-Due-to-Burn-Hazard-Serious-Burn-Injuries-Reported",
+      "searchText": "SharkNinja Recalls 1.8 Million Foodi Multi-Function Pressure Cookers Due to Burn Hazard | SharkNinja Ninja Ninja Foodi | Ninja Foodi OP300 Series Multi-Function Pressure Cooker OP300 series | OP300 OP301 OP301A OP302 OP302BRN OP302HCN OP302HAQ OP302HW OP302HB OP305 OP305CO OP350CO | The pressure-cooking lid can be opened during use, letting hot contents escape and posing a burn hazard."
+    },
+    {
+      "country": "US",
+      "upcs": [],
+      "lots": [],
+      "allLots": false,
+      "sizes": [
+        "12 oz",
+        "16 oz",
+        "20 oz"
+      ],
+      "remedyType": "Replace",
+      "remedyIsGeneric": false,
+      "classification": null,
+      "urlIsIndex": false,
+      "sample": false,
+      "id": "cpsc:25-063",
+      "source": "cpsc",
+      "agency": "US Consumer Product Safety Commission (CPSC)",
+      "title": "Stanley Recalls 2.6 Million Switchback and Trigger Action Travel Mugs Due to Burn Hazard",
+      "brands": [
+        "Stanley",
+        "Pacific Market International"
+      ],
+      "products": [
+        {
+          "name": "Stanley Switchback Travel Mug 12 oz",
+          "model": "20-01437"
+        },
+        {
+          "name": "Stanley Switchback Travel Mug 16 oz",
+          "model": "20-01436, 20-02211"
+        },
+        {
+          "name": "Stanley Trigger Action Travel Mug 12 oz",
+          "model": "20-02033, 20-02779, 20-02825"
+        },
+        {
+          "name": "Stanley Trigger Action Travel Mug 16 oz",
+          "model": "20-02030, 20-02745, 20-02957"
+        },
+        {
+          "name": "Stanley Trigger Action Travel Mug 20 oz",
+          "model": "20-02034, 20-02746"
+        }
+      ],
+      "models": [
+        "20-01437",
+        "20-01436",
+        "20-02211",
+        "20-02033",
+        "20-02779",
+        "20-02825",
+        "20-02030",
+        "20-02745",
+        "20-02957",
+        "20-02034",
+        "20-02746"
+      ],
+      "hazard": "The lid threads can shrink when exposed to heat and torque, causing the lid to detach during use and posing a burn hazard.",
+      "remedy": "Stop using the mug and contact Stanley for a free replacement lid.",
+      "recallDate": "2024-12-12",
+      "url": "https://www.cpsc.gov/Recalls/2025/Stanley-Recalls-2-6-Million-Switchback-and-Trigger-Action-Travel-Mugs-Due-to-Burn-Hazard",
+      "searchText": "Stanley Recalls 2.6 Million Switchback and Trigger Action Travel Mugs Due to Burn Hazard | Stanley Pacific Market International | Stanley Switchback Travel Mug 12 oz 20-01437 Stanley Switchback Travel Mug 16 oz 20-01436, 20-02211 Stanley Trigger Action Travel Mug 12 oz 20-02033, 20-02779, 20-02825 Stanley Trigger Action Travel Mug 16 oz 20-02030, 20-02745, 20-02957 Stanley Trigger Action Travel Mug 20 oz 20-02034, 20-02746 | 20-01437 20-01436 20-02211 20-02033 20-02779 20-02825 20-02030 20-02745 20-02957 20-02034 20-02746 | The lid threads can shrink when exposed to heat and torque, causing the lid to detach during use and posing a burn hazard."
+    },
+    {
+      "country": "US",
+      "upcs": [],
+      "lots": [],
+      "allLots": false,
+      "sizes": [],
+      "remedyType": "Replace",
+      "remedyIsGeneric": false,
+      "classification": null,
+      "urlIsIndex": false,
+      "sample": false,
+      "id": "cpsc:25-136",
+      "source": "cpsc",
+      "agency": "US Consumer Product Safety Commission (CPSC)",
+      "title": "Igloo Recalls More Than One Million 90 Quart Rolling Coolers Due to Fingertip Amputation and Crushing Hazards",
+      "brands": [
+        "Igloo",
+        "Igloo Products"
+      ],
+      "products": [
+        {
+          "name": "Igloo 90 Qt Flip & Tow Rolling Cooler (made before January 2024)",
+          "model": "see models"
+        }
+      ],
+      "models": [
+        "34143",
+        "27019",
+        "34202",
+        "34241",
+        "34389",
+        "34424",
+        "34488",
+        "34506",
+        "34527",
+        "34547",
+        "34553",
+        "34577",
+        "34578",
+        "34591",
+        "34608",
+        "34619",
+        "34624",
+        "34689",
+        "34724",
+        "34734",
+        "34750",
+        "34752",
+        "34775",
+        "34776",
+        "34789",
+        "34799",
+        "34800",
+        "34818",
+        "34841",
+        "34844",
+        "34869",
+        "34993",
+        "34999",
+        "35003",
+        "35019",
+        "35044",
+        "35045",
+        "35052",
+        "35053",
+        "35054",
+        "35065",
+        "49870",
+        "49928",
+        "49937",
+        "49938",
+        "50680"
+      ],
+      "hazard": "The tow handle can pinch fingertips against the cooler, posing fingertip amputation and crushing hazards. Only coolers manufactured before January 2024 (date code on the bottom) are included.",
+      "remedy": "Stop using the cooler and contact Igloo for a free replacement handle.",
+      "recallDate": "2025-02-13",
+      "url": "https://www.cpsc.gov/Recalls/2025/Igloo-Recalls-More-Than-One-Million-90-Quart-Rolling-Coolers-Due-to-Fingertip-Amputation-and-Crushing-Hazards",
+      "searchText": "Igloo Recalls More Than One Million 90 Quart Rolling Coolers Due to Fingertip Amputation and Crushing Hazards | Igloo Igloo Products | Igloo 90 Qt Flip & Tow Rolling Cooler (made before January 2024) see models | 34143 27019 34202 34241 34389 34424 34488 34506 34527 34547 34553 34577 34578 34591 34608 34619 34624 34689 34724 34734 34750 34752 34775 34776 34789 34799 34800 34818 34841 34844 34869 34993 34999 35003 35019 35044 35045 35052 35053 35054 35065 49870 49928 49937 49938 50680 | The tow handle can pinch fingertips against the cooler, posing fingertip amputation and crushing hazards. Only coolers manufactured before January 2024 (date code on the bottom) are included."
+    },
+    {
+      "country": "US",
+      "upcs": [],
+      "lots": [],
+      "allLots": false,
+      "sizes": [],
+      "remedyType": "Replace",
+      "remedyIsGeneric": false,
+      "classification": null,
+      "urlIsIndex": false,
+      "sample": false,
+      "id": "cpsc:25-253",
+      "source": "cpsc",
+      "agency": "US Consumer Product Safety Commission (CPSC)",
+      "title": "Igloo Expands Recall of 90 Qt. Rolling Coolers Due to Fingertip Amputation and Crushing Hazards",
+      "brands": [
+        "Igloo",
+        "Igloo Products"
+      ],
+      "products": [
+        {
+          "name": "Igloo Latitude 90 Qt Roller",
+          "model": "34692, 34785"
+        },
+        {
+          "name": "Igloo MaxCold Latitude 90 Qt Roller",
+          "model": "34790"
+        }
+      ],
+      "models": [
+        "34692",
+        "34785",
+        "34790"
+      ],
+      "hazard": "The tow handle can pinch fingertips against the cooler, posing fingertip amputation and crushing hazards. Date codes 07/2020 to 02/2023 depending on model.",
+      "remedy": "Stop using the cooler and contact Igloo for a free replacement handle.",
+      "recallDate": "2025-05-08",
+      "url": "https://www.cpsc.gov/Recalls/2025/Igloo-Expands-Recall-of-90-Qt-Rolling-Coolers-Due-to-Fingertip-Amputation-and-Crushing-Hazards-Total-Recalled-Now-Nearly-1-2-Million",
+      "searchText": "Igloo Expands Recall of 90 Qt. Rolling Coolers Due to Fingertip Amputation and Crushing Hazards | Igloo Igloo Products | Igloo Latitude 90 Qt Roller 34692, 34785 Igloo MaxCold Latitude 90 Qt Roller 34790 | 34692 34785 34790 | The tow handle can pinch fingertips against the cooler, posing fingertip amputation and crushing hazards. Date codes 07/2020 to 02/2023 depending on model."
+    },
+    {
+      "country": "US",
+      "upcs": [],
+      "lots": [],
+      "allLots": false,
+      "sizes": [],
+      "remedyType": "Replace",
+      "remedyIsGeneric": false,
+      "classification": null,
+      "urlIsIndex": false,
+      "sample": false,
+      "id": "cpsc:23-056",
+      "source": "cpsc",
+      "agency": "US Consumer Product Safety Commission (CPSC)",
+      "title": "Conair Recalls Cuisinart Compact Blender and Juice Extractor Combos Due to Laceration Hazard",
+      "brands": [
+        "Cuisinart",
+        "Conair"
+      ],
+      "products": [
+        {
+          "name": "Cuisinart Compact Blender & Juice Extractor Combo",
+          "model": "CBJ-450"
+        }
+      ],
+      "models": [
+        "CBJ-450"
+      ],
+      "hazard": "The nut holding the blender blade assembly can loosen and detach from the base when in use, posing a laceration hazard.",
+      "remedy": "Stop using the blender portion and contact Conair for a free replacement blade assembly. The juice extractor is not affected.",
+      "recallDate": "2022-12-01",
+      "url": "https://www.cpsc.gov/Recalls/2023/Conair-Recalls-Cuisinart-Compact-Blender-and-Juice-Extractor-Combos-Due-to-Laceration-Hazard",
+      "searchText": "Conair Recalls Cuisinart Compact Blender and Juice Extractor Combos Due to Laceration Hazard | Cuisinart Conair | Cuisinart Compact Blender & Juice Extractor Combo CBJ-450 | CBJ-450 | The nut holding the blender blade assembly can loosen and detach from the base when in use, posing a laceration hazard."
+    },
+    {
+      "country": "US",
+      "upcs": [],
+      "lots": [],
+      "allLots": false,
+      "sizes": [],
+      "remedyType": "Repair",
+      "remedyIsGeneric": false,
+      "classification": null,
+      "urlIsIndex": false,
+      "sample": false,
+      "id": "cpsc:23-201",
+      "source": "cpsc",
+      "agency": "US Consumer Product Safety Commission (CPSC)",
+      "title": "Peloton Recalls Two Million Exercise Bikes Due to Fall and Injury Hazards",
+      "brands": [
+        "Peloton",
+        "Peloton Interactive"
+      ],
+      "products": [
+        {
+          "name": "Peloton Bike",
+          "model": "PL01"
+        }
+      ],
+      "models": [
+        "PL01"
+      ],
+      "hazard": "The bike's seat post assembly can break during use, posing fall and injury hazards to the user.",
+      "remedy": "Stop using the bike and contact Peloton for a free seat post repair.",
+      "recallDate": "2023-05-11",
+      "url": "https://www.cpsc.gov/Recalls/2023/Peloton-Recalls-Two-Million-Exercise-Bikes-Due-to-Fall-and-Injury-Hazards",
+      "searchText": "Peloton Recalls Two Million Exercise Bikes Due to Fall and Injury Hazards | Peloton Peloton Interactive | Peloton Bike PL01 | PL01 | The bike's seat post assembly can break during use, posing fall and injury hazards to the user."
+    },
+    {
+      "country": "US",
+      "upcs": [],
+      "lots": [],
+      "allLots": false,
+      "sizes": [],
+      "remedyType": "Repair",
+      "remedyIsGeneric": false,
+      "classification": null,
+      "urlIsIndex": false,
+      "sample": false,
+      "id": "cpsc:26-067",
+      "source": "cpsc",
+      "agency": "US Consumer Product Safety Commission (CPSC)",
+      "title": "Peloton Recalls Original Series Bike+ Exercise Bikes Due to Fall and Injury Hazards",
+      "brands": [
+        "Peloton",
+        "Peloton Interactive"
+      ],
+      "products": [
+        {
+          "name": "Peloton Original Series Bike+ (serial numbers beginning with T)",
+          "model": "PL02"
+        }
+      ],
+      "models": [
+        "PL02"
+      ],
+      "hazard": "Fall and injury hazards. Only Bike+ units with serial numbers beginning with \"T\" are included.",
+      "remedy": "Stop using the bike and contact Peloton for a free repair.",
+      "recallDate": "2025-11-06",
+      "url": "https://www.cpsc.gov/Recalls/2026/Peloton-Recalls-Original-Series-Bike-Exercise-Bikes-Due-to-Fall-and-Injury-Hazards",
+      "searchText": "Peloton Recalls Original Series Bike+ Exercise Bikes Due to Fall and Injury Hazards | Peloton Peloton Interactive | Peloton Original Series Bike+ (serial numbers beginning with T) PL02 | PL02 | Fall and injury hazards. Only Bike+ units with serial numbers beginning with \"T\" are included."
+    },
+    {
+      "country": "US",
+      "upcs": [],
+      "lots": [],
+      "allLots": false,
+      "sizes": [],
+      "remedyType": "Refund",
+      "remedyIsGeneric": false,
+      "classification": null,
+      "urlIsIndex": false,
+      "sample": false,
+      "id": "cpsc:25-009",
+      "source": "cpsc",
+      "agency": "US Consumer Product Safety Commission (CPSC)",
+      "title": "Fisher-Price Recalls More than 2 Million Snuga Infant Swings Due to Suffocation Hazard After 5 Deaths Reported",
+      "brands": [
+        "Fisher-Price",
+        "Mattel"
+      ],
+      "products": [
+        {
+          "name": "Fisher-Price Snuga Swing",
+          "model": "all 21 models"
+        }
+      ],
+      "models": [
+        "BGB32",
+        "CCF38",
+        "CHM56",
+        "CHM69",
+        "CHM76",
+        "CHM78",
+        "DRG43",
+        "FKL21",
+        "GJB53",
+        "GKH44",
+        "GNG38",
+        "GNG40",
+        "GVF83",
+        "HBM23",
+        "HDY10",
+        "HGX49",
+        "V0099",
+        "W9510",
+        "X7051",
+        "X7345",
+        "X7347"
+      ],
+      "hazard": "Suffocation hazard: if the swing is used for sleep or bedding is added, the headrest and body support insert can increase the risk of suffocation. Five infant deaths were reported.",
+      "remedy": "Remove and destroy the headrest and body support insert and use the swing only for awake time. Fisher-Price gives a $25 refund.",
+      "recallDate": "2024-10-10",
+      "url": "https://www.cpsc.gov/Recalls/2025/Fisher-Price-Recalls-More-than-2-Million-Snuga-Infant-Swings-Due-to-Suffocation-Hazard-After-5-Deaths-Reported",
+      "searchText": "Fisher-Price Recalls More than 2 Million Snuga Infant Swings Due to Suffocation Hazard After 5 Deaths Reported | Fisher-Price Mattel | Fisher-Price Snuga Swing all 21 models | BGB32 CCF38 CHM56 CHM69 CHM76 CHM78 DRG43 FKL21 GJB53 GKH44 GNG38 GNG40 GVF83 HBM23 HDY10 HGX49 V0099 W9510 X7051 X7345 X7347 | Suffocation hazard: if the swing is used for sleep or bedding is added, the headrest and body support insert can increase the risk of suffocation. Five infant deaths were reported."
+    },
+    {
+      "country": "US",
+      "upcs": [],
+      "lots": [],
+      "allLots": true,
+      "sizes": [
+        "2.5 oz"
+      ],
+      "remedyType": "Refund",
+      "remedyIsGeneric": false,
+      "classification": null,
+      "urlIsIndex": false,
+      "sample": false,
+      "id": "openfda-food:press-2023-11-09-wanabana",
+      "source": "openfda-food",
+      "agency": "US Food and Drug Administration (food recall, company announcement)",
+      "title": "WanaBana Apple Cinnamon Fruit Puree pouches — elevated lead levels (all lots)",
+      "brands": [
+        "WanaBana",
+        "Wana Bana"
+      ],
+      "products": [
+        {
+          "name": "WanaBana Apple Cinnamon Fruit Puree pouch 2.5 oz (3-pack)",
+          "model": null
+        }
+      ],
+      "models": [],
+      "hazard": "Elevated levels of lead, at concentrations that could cause acute toxicity. Illnesses were reported.",
+      "remedy": "Stop using the product and return it to the place of purchase for a full refund. If a child may have eaten it, ask their healthcare provider about a blood lead test.",
+      "recallDate": "2023-11-09",
+      "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/wanabana-recalls-wanabana-weis-and-schnucks-apple-cinnamon-fruit-puree-pouches-cinnamon-apple-sauce",
+      "searchText": "WanaBana Apple Cinnamon Fruit Puree pouches — elevated lead levels (all lots) | WanaBana Wana Bana | WanaBana Apple Cinnamon Fruit Puree pouch 2.5 oz (3-pack) | | Elevated levels of lead, at concentrations that could cause acute toxicity. Illnesses were reported."
+    },
+    {
+      "country": "US",
+      "upcs": [],
+      "lots": [
+        "05023:19",
+        "09023:22",
+        "09023:24"
+      ],
+      "allLots": false,
+      "sizes": [
+        "90g"
+      ],
+      "remedyType": "Refund",
+      "remedyIsGeneric": false,
+      "classification": null,
+      "urlIsIndex": false,
+      "sample": false,
+      "id": "openfda-food:press-2023-11-09-schnucks",
+      "source": "openfda-food",
+      "agency": "US Food and Drug Administration (food recall, company announcement)",
+      "title": "Schnucks Cinnamon Apple Sauce pouches 90g — elevated lead levels",
+      "brands": [
+        "Schnucks"
+      ],
+      "products": [
+        {
+          "name": "Schnucks Cinnamon Apple Sauce pouch 90g",
+          "model": null
+        }
+      ],
+      "models": [],
+      "hazard": "Elevated levels of lead (cinnamon supplied for WanaBana-made pouches).",
+      "remedy": "Stop using the product and return it to the place of purchase for a full refund.",
+      "recallDate": "2023-11-09",
+      "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/wanabana-recalls-wanabana-weis-and-schnucks-apple-cinnamon-fruit-puree-pouches-cinnamon-apple-sauce",
+      "searchText": "Schnucks Cinnamon Apple Sauce pouches 90g — elevated lead levels | Schnucks | Schnucks Cinnamon Apple Sauce pouch 90g | | Elevated levels of lead (cinnamon supplied for WanaBana-made pouches)."
+    },
+    {
+      "country": "US",
+      "upcs": [
+        "379503101157",
+        "372570121158"
+      ],
+      "lots": [],
+      "allLots": true,
+      "sizes": [
+        "15 ml"
+      ],
+      "remedyType": null,
+      "remedyIsGeneric": false,
+      "classification": null,
+      "urlIsIndex": false,
+      "sample": false,
+      "id": "openfda-drug:press-2023-02-02-global-pharma",
+      "source": "openfda-drug",
+      "agency": "US Food and Drug Administration (drug recall, company announcement)",
+      "title": "EzriCare and Delsam Pharma Artificial Tears Lubricant Eye Drops — possible microbial contamination (all lots)",
+      "brands": [
+        "EzriCare",
+        "Delsam Pharma",
+        "Delsam",
+        "Global Pharma Healthcare"
+      ],
+      "products": [
+        {
+          "name": "Artificial Tears Lubricant Eye Drops 15 ml",
+          "model": null
+        }
+      ],
+      "models": [],
+      "hazard": "Potential microbial contamination, linked to carbapenem-resistant Pseudomonas aeruginosa eye infections, permanent vision loss and one death.",
+      "remedy": "Stop using the product. Ask a doctor about any eye problems.",
+      "recallDate": "2023-02-02",
+      "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/global-pharma-healthcare-issues-voluntary-nationwide-recall-artificial-tears-lubricant-eye-drops-due",
+      "searchText": "EzriCare and Delsam Pharma Artificial Tears Lubricant Eye Drops — possible microbial contamination (all lots) | EzriCare Delsam Pharma Delsam Global Pharma Healthcare | Artificial Tears Lubricant Eye Drops 15 ml | | Potential microbial contamination, linked to carbapenem-resistant Pseudomonas aeruginosa eye infections, permanent vision loss and one death."
+    },
+    {
+      "country": "US",
+      "upcs": [
+        "2840031041"
+      ],
+      "lots": [
+        "6462307xx",
+        "6463307xx"
+      ],
+      "allLots": false,
+      "sizes": [
+        "13 oz"
+      ],
+      "remedyType": null,
+      "remedyIsGeneric": false,
+      "classification": "Class I",
+      "urlIsIndex": false,
+      "sample": false,
+      "id": "openfda-food:press-2024-12-16-frito-lay",
+      "source": "openfda-food",
+      "agency": "US Food and Drug Administration (food recall, company announcement)",
+      "title": "Lay's Classic Potato Chips 13 oz (Guaranteed Fresh 11 FEB 2025) — undeclared milk",
+      "brands": [
+        "Frito-Lay",
+        "Lay's",
+        "Lays"
+      ],
+      "products": [
+        {
+          "name": "Lay's Classic Potato Chips 13 oz bag",
+          "model": null
+        }
+      ],
+      "models": [],
+      "hazard": "May contain undeclared milk. Only bags with Guaranteed Fresh date 11 FEB 2025 and manufacturing codes 6462307xx or 6463307xx, sold in Oregon and Washington, are included.",
+      "remedy": "People with a milk allergy or sensitivity should not eat it and should throw it away.",
+      "recallDate": "2024-12-16",
+      "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/frito-lay-issues-limited-recall-undeclared-milk-lays-classic-potato-chips-distributed-oregon-and",
+      "searchText": "Lay's Classic Potato Chips 13 oz (Guaranteed Fresh 11 FEB 2025) — undeclared milk | Frito-Lay Lay's Lays | Lay's Classic Potato Chips 13 oz bag | | May contain undeclared milk. Only bags with Guaranteed Fresh date 11 FEB 2025 and manufacturing codes 6462307xx or 6463307xx, sold in Oregon and Washington, are included."
+    },
+    {
+      "country": "US",
+      "upcs": [],
+      "lots": [],
+      "allLots": false,
+      "sizes": [],
+      "remedyType": "Repair",
+      "remedyIsGeneric": false,
+      "classification": "Vehicle speed control: accelerator pedal",
+      "urlIsIndex": false,
+      "sample": false,
+      "id": "nhtsa:24V276",
+      "source": "nhtsa",
+      "agency": "US National Highway Traffic Safety Administration (NHTSA)",
+      "title": "Tesla Cybertruck (2024): Vehicle speed control: accelerator pedal",
+      "brands": [
+        "Tesla"
+      ],
+      "products": [
+        {
+          "name": "Tesla Cybertruck (2024)",
+          "model": "Cybertruck"
+        }
+      ],
+      "models": [
+        "Cybertruck"
+      ],
+      "hazard": "The accelerator pedal pad may come loose and get caught by the interior trim, which can cause unintended acceleration and increase the risk of a crash.",
+      "remedy": "Tesla will repair or replace the accelerator pedal assembly free of charge.",
+      "modelYear": "2024",
+      "recallDate": "2024-04-17",
+      "url": "https://static.nhtsa.gov/odi/rcl/2024/RCAK-24V276-5059.pdf",
+      "searchText": "Tesla Cybertruck (2024): Vehicle speed control: accelerator pedal | Tesla | Tesla Cybertruck (2024) Cybertruck | Cybertruck | The accelerator pedal pad may come loose and get caught by the interior trim, which can cause unintended acceleration and increase the risk of a crash."
+    }
+  ]
+}
